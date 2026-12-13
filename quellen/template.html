@@ -399,6 +399,9 @@ table.vgl { font-size: 13.5px; background: var(--panel); }
 .mohs-k { display: grid; justify-items: center; text-align: center; gap: 2px; padding: 8px 4px; border-radius: 8px; background: var(--bg); }
 .mohs-k b { font-size: 20px; font-family: var(--f-display); color: var(--accent); }
 .mohs-k svg { width: 58px; height: 58px; }
+.mohs-foto { width: 100%; max-width: 116px; aspect-ratio: 1; object-fit: cover; border-radius: 6px; margin: 4px 0 2px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.w-foto { margin: 10px 0 0; font-size: 11.5px; color: var(--muted); }
+.w-foto a { color: inherit; }
 .mohs-k .mn { font-weight: 600; font-size: 13.5px; }
 .mohs-k .mt { font-size: 11.5px; color: var(--muted); line-height: 1.3; }
 .mohs-werkzeug { position: relative; height: 46px; margin-top: 8px; border-top: 2px solid var(--line); }
@@ -621,6 +624,7 @@ table.vgl { font-size: 13.5px; background: var(--panel); }
 
 <script>
 const DATA = __DATA__;
+const MOHS_FOTO = __MOHS__;   // Fotos der Mohs-Minerale, eingebettet von build.py
 const rows = DATA.rows.map((r, i) => Object.assign(r, { i }));
 
 const STRICH = [
@@ -1166,10 +1170,12 @@ const GLANZ_W = [
 function renderWissen() {
   const stil = KM.stilAkt(), zuerst = n => rows.find(r => r.name === n);
   $("wmohs").innerHTML = `<div class="mohs-reihe">${MOHS_W.map(([n, t], i) => {
-      const r = zuerst(n);
-      return `<div class="mohs-k"><b>${i + 1}</b>${r ? KM.thumb(r) : ""}<span class="mn">${n}</span><span class="mt">${t}</span></div>`;
+      const r = zuerst(n), f = MOHS_FOTO[String(i + 1).padStart(2, "0")];
+      const bild = f && f.src ? `<img class="mohs-foto" src="${f.src}" alt="${n}, Fundort ${esc(f.fundort)}" title="${n} · ${esc(f.fundort)}" loading="lazy">` : (r ? KM.thumb(r) : "");
+      return `<div class="mohs-k"><b>${i + 1}</b>${bild}<span class="mn">${n}</span><span class="mt">${t}</span></div>`;
     }).join("")}</div>
-    <div class="mohs-werkzeug" aria-label="Hilfsmittel der Ritzprobe">${WERKZEUG.map(([n, h]) => `<span style="left:${(h - 0.5) * 10}%"><i></i>${n} <b>${String(h).replace(".5", "½")}</b></span>`).join("")}</div>`;
+    <div class="mohs-werkzeug" aria-label="Hilfsmittel der Ritzprobe">${WERKZEUG.map(([n, h]) => `<span style="left:${(h - 0.5) * 10}%"><i></i>${n} <b>${String(h).replace(".5", "½")}</b></span>`).join("")}</div>
+    <p class="w-foto">Fotos: Rob Lavinsky, iRocks.com, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.de" target="_blank" rel="noopener">CC BY-SA 3.0</a>, über Wikimedia Commons (${Object.keys(MOHS_FOTO).sort().map(k => MOHS_FOTO[k]).filter(f => f.src).map(f => `<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.datei)}" target="_blank" rel="noopener">${esc(f.datei.replace(/\.jpg$/, ""))}</a>`).join(", ")}), quadratisch zugeschnitten.</p>`;
   $("wstrich").innerHTML = STRICH.map(g => {
     const rs = rows.filter(r => r.strichgr === g.k), bsp = [...new Set(rs.map(r => r.name))].slice(0, 4).join(", ");
     return `<div class="w-karte"><div class="tafel"><i style="background:${g.sw}"></i></div><div><b>${esc(g.t)}</b><span class="w-n">${rs.length} Einträge · ${g.k[0] === "A" ? "metallisch" : "nichtmetallisch"}</span><span class="w-bsp">z. B. ${esc(bsp)}</span></div></div>`;
