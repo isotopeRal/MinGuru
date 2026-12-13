@@ -33,9 +33,21 @@
 body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: var(--s0); line-height: 1.45; }
 .wrap { max-width: 1440px; margin: 0 auto; padding-block: 20px 48px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-header.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-bottom: 18px; }
+header.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; margin-bottom: 14px; }
+.h1-zu { font-weight: 500; color: var(--muted); }
+.fuss { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: var(--s-1); max-width: 90ch; }
+.fuss p { margin: 0; }
+.km-stil .ico { width: 18px; height: 18px; flex: none; }
+.km-stil button[aria-pressed="true"] .ico.buch { color: var(--panel); }
+@media (max-width: 600px) {
+  header.top { flex-wrap: nowrap; margin-bottom: 8px; }
+  h1 { font-size: 23px; }
+  .h1-zu, .src { display: none; }
+  .km-stil .lab { display: none; }
+  .km-stil button { padding: 6px 9px; }
+}
 h1 { font-family: var(--f-display); font-weight: 650; font-size: var(--s3); line-height: 1.15; margin: 0; text-wrap: balance; }
-.src { color: var(--muted); font-size: var(--s-1); max-width: 62ch; margin: 4px 0 0; }
+.src { color: var(--muted); font-size: var(--s-1); margin: 4px 0 0; }
 .layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; align-items: start; }
 @media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } }
 
@@ -79,7 +91,7 @@ input[type="search"], input[type="number"], select { font: inherit; color: var(-
 .count b { font-family: var(--f-mono); font-weight: 500; }
 .sortbox { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
 .sortbox select { width: auto; }
-.list { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; container: list / inline-size; }
+.list { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; overflow: clip; container: list / inline-size; }
 .cols { display: grid; grid-template-columns: minmax(130px,1.25fr) minmax(120px,1.35fr) 92px 58px minmax(110px,1.1fr) minmax(100px,1fr) 78px minmax(110px,1.1fr) 64px; gap: 12px; align-items: baseline; }
 .head { padding: 9px 14px; border-bottom: 1px solid var(--line); font-size: var(--s-1); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
 .head button { all: unset; cursor: pointer; }
@@ -98,8 +110,9 @@ input[type="search"], input[type="number"], select { font: inherit; color: var(-
 .fo { font-family: var(--f-mono); font-size: 13px; }
 .fo-in { display: none; font-family: var(--f-mono); font-weight: 400; font-size: 12.5px; margin-top: 3px; overflow-wrap: anywhere; }
 .num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; font-size: 13px; }
-.hbar { display: block; position: relative; height: 4px; background: var(--line); border-radius: 2px; margin-top: 4px; width: 80px; }
-.hbar i { position: absolute; top: 0; bottom: 0; background: var(--hit); border-radius: 2px; min-width: 4px; }
+.hbar { display: block; position: relative; height: 6px; background: var(--line); border-radius: 3px; margin-top: 5px; width: 84px; }
+.hbar i { position: absolute; top: 0; bottom: 0; background: var(--hit); border-radius: 3px; min-width: 6px; }
+.hbar b { position: absolute; top: -2px; bottom: -2px; width: 1.5px; margin-left: -.75px; background: var(--muted); opacity: .55; border-radius: 1px; }
 .tab { font-family: var(--f-mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
 .lbl { display: none; }
 .detail { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 24px; padding: 10px 0 4px; border-top: 1px dashed var(--line); margin-top: 6px; cursor: default; }
@@ -125,7 +138,7 @@ input[type="search"], input[type="number"], select { font: inherit; color: var(-
   .row .cell.d { grid-column: 2; grid-row: 3; justify-content: flex-end; }
   .lbl { display: inline; color: var(--muted); font-size: var(--s-1); text-transform: uppercase; letter-spacing: .05em; min-width: 52px; padding-top: 1px; }
   .cell.d .lbl { min-width: 0; }
-  .hbar { display: none; }
+  .hbar { display: inline-block; vertical-align: middle; margin: 0 0 0 10px; width: 96px; }
 }
 
 /* Anhang */
@@ -145,13 +158,18 @@ th { font-size: var(--s-1); text-transform: uppercase; letter-spacing: .06em; co
 .views button { font: inherit; font-weight: 600; color: var(--muted); background: none; border: none; border-bottom: 2px solid transparent; padding: 8px 4px; margin-right: 18px; margin-bottom: -1px; cursor: pointer; }
 .views button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
 .views button:hover { color: var(--accent); }
+.t-kurz { display: none; }
+@media (max-width: 600px) { .t-lang { display: none; } .t-kurz { display: inline; } }
 
 /* Geführter Schlüssel */
 .key { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 20px; align-items: start; }
 @media (max-width: 900px) { .key { grid-template-columns: minmax(0, 1fr); } }
-.key-side { display: grid; gap: 14px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
+.key-side { display: grid; gap: 10px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
 @media (max-width: 900px) { .key-side { position: static; } }
-.path { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-height: 28px; }
+.path { display: grid; gap: 6px; min-height: 28px; align-content: center; }
+.path .pz { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.path .pz-l { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; width: 100%; }
+.path .pz.fein { padding-top: 6px; border-top: 1px dashed var(--line); }
 .path .crumb { font: inherit; font-size: 13px; color: var(--ink); background: var(--accent-soft); border: 1px solid transparent; border-radius: 6px; padding: 3px 8px; cursor: pointer; display: inline-flex; gap: 6px; align-items: baseline; }
 .path .crumb small { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
 .path .crumb:hover { border-color: var(--accent); }
@@ -281,33 +299,187 @@ table.vgl { font-size: 13.5px; background: var(--panel); }
   .buehne { max-width: 420px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ---------- Übersichtlichkeit: Farbpunkte, Tabellengruppen, Handy-Liste ---------- */
+.pkt { display: inline-flex; vertical-align: -1px; margin-right: 6px; }
+.pkt i { width: 11px; height: 11px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.22), 0 0 0 1.5px var(--panel); }
+.pkt i + i { margin-left: -3px; }
+.pkt.mt i { background: radial-gradient(circle at 35% 30%, #fff 0 10%, var(--c) 55%, color-mix(in srgb, var(--c) 55%, #000)); }
+.pkt .bunt { background: conic-gradient(#c8463a, #e2bd3a, #3e8d57, #4c66c6, #8a5a2e, #c8463a); }
+.pkt.strich i { width: 17px; height: 7px; border-radius: 5px 2px 5px 2px; vertical-align: 1px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); }
+.tgrp { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px;
+  padding: 9px 14px; background: color-mix(in srgb, var(--accent-soft) 75%, var(--panel)); border-bottom: 1px solid var(--line); font-size: 13px; }
+.tg-sw { width: 14px; height: 14px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); flex: none; }
+.tg-tab { font-family: var(--f-mono); font-size: 13.5px; }
+.tg-f { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.tg-t { color: var(--muted); flex: 1 1 22em; }
+.tg-n { font-size: 12px; color: var(--muted); white-space: nowrap; order: 6; }
+.list.gr .row .tab, .list.gr .head > :last-child { display: none; }
+.list.gr .cols { grid-template-columns: 56px minmax(130px,1.25fr) minmax(120px,1.35fr) 92px 58px minmax(110px,1.1fr) minmax(100px,1fr) 78px minmax(110px,1.1fr); }
+@container list (max-width: 1040px) and (min-width: 761px) {
+  .list.gr .cols { grid-template-columns: 48px minmax(120px,1.3fr) 84px 52px minmax(100px,1fr) minmax(90px,1fr) 72px minmax(100px,1.1fr); }
+}
+@container list (max-width: 760px) {
+  .list.gr .cols { grid-template-columns: minmax(0, 1fr) auto; }
+  .tg-t { flex-basis: 100%; order: 7; }
+  .tg-n { margin-left: auto; order: 4; }
+  .tgrp { gap: 2px 8px; }
+}
+.kpille { display: none; }
+@media (max-width: 900px) {
+  .key.zu .res { display: none; }
+  .kpille { display: inline-flex; align-items: center; gap: 6px; position: fixed; z-index: 20; left: 50%; transform: translateX(-50%);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); font: inherit; font-size: 15px; font-weight: 500; white-space: nowrap;
+    color: var(--panel); background: var(--accent); border: 0; border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0,0,0,.22), 0 1px 3px rgba(0,0,0,.2); }
+  #view-schluessel { padding-bottom: 64px; }
+}
+
+/* ---------- Schlüsselkarte ---------- */
+.kkarte { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.kkarte > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 9px 14px; font-size: 13px; font-weight: 600; }
+.kkarte > summary::-webkit-details-marker { display: none; }
+.kk-stand { margin-left: auto; font-weight: 500; color: var(--accent); font-size: 12.5px; }
+.kkarte .chev { color: var(--muted); transition: transform .15s; }
+.kkarte[open] .chev { transform: rotate(180deg); }
+#kkbild { padding: 0 12px 12px; }
+.kk-svg { display: block; width: 100%; height: auto; font-family: var(--f-body); font-size: 9.2px; }
+.kk-kopf { font-size: 8px; text-transform: uppercase; letter-spacing: .06em; fill: var(--muted); font-weight: 600; }
+.kk-kopf.jetzt { fill: var(--accent); }
+.kk-k { cursor: pointer; }
+.kk-k rect:not(.kk-sw) { fill: var(--bg); stroke: none; transition: fill .15s; }
+.kk-k text { fill: var(--muted); }
+.kk-k.offen rect:not(.kk-sw) { fill: var(--accent-soft); }
+.kk-k.offen text { fill: var(--ink); }
+.kk-k.weg rect:not(.kk-sw) { fill: var(--accent); }
+.kk-k.weg text { fill: var(--panel); font-weight: 600; }
+.kk-k.aus { opacity: .55; }
+.kk-k:hover rect:not(.kk-sw) { stroke: var(--accent); stroke-width: 1; }
+.kk-sw { stroke: rgba(0,0,0,.25); stroke-width: .6; }
+.kk-tab { font-family: var(--f-body); font-weight: 600; }
+.kk-n { font-variant-numeric: tabular-nums; }
+@media (min-width: 901px) { .key-side { max-height: calc(100vh - 24px); overflow: auto; scrollbar-width: thin; } }
+
+/* ---------- Schrift: Zahlen und Formeln ---------- */
+.num { font-family: var(--f-body); font-variant-numeric: tabular-nums lining-nums; font-size: 13.5px; }
+.fo, .fo-in { font-family: var(--f-body); font-size: 13.5px; letter-spacing: .01em; }
+.fo-in { font-size: 13px; }
+.fo sub, .fo-in sub, .vgl sub { font-size: .72em; line-height: 0; vertical-align: -.28em; }
+.fo sup, .fo-in sup, .vgl sup { font-size: .72em; line-height: 0; vertical-align: .5em; }
+
+/* ---------- Bestimmungsspalte: gleiche Kopfzeile wie die Liste ---------- */
+.key-side > .res-bar { margin-bottom: 0; }
+.vgl-box[hidden], .kpille[hidden] { display: none; }
+.qbox { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 14px; }
+.qbox > .qcard { background: none; border: 0; border-radius: 0; padding: 0; }
+.qbox > .path:empty { display: none; }
+.qbox > .path { padding-bottom: 12px; border-bottom: 1px dashed var(--line); min-height: 0; }
+
+/* ---------- Detailansicht: Daten neben dem Modell, Symbolleiste ---------- */
+.detail { display: block; }
+.detail .km-info { gap: 18px; }
+.detail .d-dl { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px 24px; padding-bottom: 16px; border-bottom: 1px dashed var(--line); }
+.km-steuer { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 0; margin-top: 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); overflow: hidden; }
+.km-knopf { flex: 1 1 0; min-width: 0; font: inherit; font-size: 11.5px; color: var(--muted); background: none; border: 0; padding: 6px 2px 5px; min-height: 44px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
+.km-knopf svg { width: 17px; height: 17px; }
+.km-knopf + .km-knopf { border-left: 1px solid var(--line); }
+.km-knopf:hover:not(:disabled) { color: var(--accent); background: var(--accent-soft); }
+.km-knopf[aria-pressed="true"] { color: var(--panel); background: var(--accent); }
+.km-knopf:disabled { opacity: .35; cursor: default; }
+.km-trenn { width: 4px; background: var(--line); flex: none; }
+
+/* ---------- Nachschlagen ---------- */
+.wissen { display: grid; gap: 20px; }
+.w-block { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0; }
+.w-block h2 { margin: 0 0 4px; }
+.w-block > .hint { margin: 0 0 14px; }
+.wissen .extra { margin-top: 0; }
+.mohs-reihe { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
+.mohs-k { display: grid; justify-items: center; text-align: center; gap: 2px; padding: 8px 4px; border-radius: 8px; background: var(--bg); }
+.mohs-k b { font-size: 20px; font-family: var(--f-display); color: var(--accent); }
+.mohs-k svg { width: 58px; height: 58px; }
+.mohs-foto { width: 100%; max-width: 116px; aspect-ratio: 1; object-fit: cover; border-radius: 6px; margin: 4px 0 2px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.w-foto { margin: 10px 0 0; font-size: 11.5px; color: var(--muted); }
+.w-foto a { color: inherit; }
+.mohs-k .mn { font-weight: 600; font-size: 13.5px; }
+.mohs-k .mt { font-size: 11.5px; color: var(--muted); line-height: 1.3; }
+.mohs-werkzeug { position: relative; height: 46px; margin-top: 8px; border-top: 2px solid var(--line); }
+.mohs-werkzeug span { position: absolute; top: 0; transform: translateX(-50%); font-size: 12px; color: var(--muted); white-space: nowrap; padding-top: 12px; }
+.mohs-werkzeug span i { position: absolute; left: 50%; top: -6px; width: 2px; height: 14px; background: var(--hit); border-radius: 1px; }
+.mohs-werkzeug span b { color: var(--ink); font-weight: 600; }
+.w-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.w-raster.sil { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.w-karte { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px; border-radius: 8px; background: var(--bg); }
+.w-karte b { display: block; font-size: 14.5px; }
+.w-karte .w-n, .w-karte .w-d, .w-karte .w-bsp { display: block; font-size: 12.5px; color: var(--muted); }
+.w-karte .w-bsp { color: var(--ink); margin-top: 2px; }
+.tafel { width: 64px; height: 44px; border-radius: 4px; background: #fbfaf6; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.08); display: grid; place-items: center; }
+.tafel i { width: 44px; height: 12px; border-radius: 8px 3px 8px 3px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); transform: rotate(-8deg); }
+.kugel { width: 46px; height: 46px; border-radius: 50%; box-shadow: inset 0 -3px 6px rgba(0,0,0,.25), 0 1px 2px rgba(0,0,0,.15); }
+.kugel.mt { background: radial-gradient(circle at 34% 28%, #fff 0 7%, #e6e6e6 13%, #8b8d90 42%, #2e3033 72%, #9a9c9f 100%); }
+.kugel.d { background: radial-gradient(circle at 32% 27%, #fff 0 6%, transparent 8%), radial-gradient(circle at 66% 68%, rgba(255,255,255,.95) 0 3%, transparent 5%), radial-gradient(circle at 70% 30%, rgba(255,255,255,.8) 0 2%, transparent 4%), radial-gradient(circle at 42% 40%, #f4f8ff, #a9c0de 55%, #5b7193); }
+.kugel.gl { background: radial-gradient(circle at 34% 30%, #fff 0 9%, rgba(255,255,255,0) 14%), radial-gradient(circle at 50% 55%, #d7eaec, #93b6bb 68%, #6a8d92); }
+.kugel.f { background: radial-gradient(ellipse at 40% 32%, rgba(255,255,255,.6) 0, rgba(255,255,255,0) 38%), radial-gradient(circle at 50% 55%, #e2cb8c, #ac8f4b); }
+.kugel.p { background: radial-gradient(circle at 36% 30%, rgba(255,255,255,.95), rgba(255,255,255,0) 42%), conic-gradient(from 40deg, #f2e6f6, #dff1ee, #f6eed6, #e2e9f8, #f2e6f6); }
+.kugel.s { background: repeating-linear-gradient(100deg, rgba(255,255,255,.6) 0 1.5px, transparent 1.5px 4.5px), radial-gradient(circle at 40% 35%, #f3ecdd, #b9a888); }
+.kugel.m { background: radial-gradient(circle at 45% 42%, #b68a62, #87613f); box-shadow: inset 0 -2px 4px rgba(0,0,0,.2); }
+.w-karte.sil { grid-template-columns: 120px minmax(0, 1fr); }
+.w-formel { white-space: nowrap; color: var(--ink); }
+.w-formel sub { font-size: .72em; line-height: 0; vertical-align: -.28em; }
+.w-formel sup { font-size: .72em; line-height: 0; vertical-align: .5em; }
+.w-schema svg { width: 120px; height: auto; display: block; }
+@media (max-width: 700px) {
+  .mohs-reihe { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .mohs-k svg { width: 44px; height: 44px; }
+  .mohs-k .mt { display: none; }
+  .mohs-k .mn { font-size: 11.5px; overflow-wrap: anywhere; hyphens: auto; }
+  .mohs-werkzeug { height: auto; border-top: 0; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .mohs-werkzeug span { position: static; transform: none; padding: 4px 10px; background: var(--bg); border-radius: 999px; }
+  .mohs-werkzeug span i { display: none; }
+  .w-karte.sil { grid-template-columns: 96px minmax(0, 1fr); }
+  .w-schema svg { width: 96px; }
+}
 </style>
 
 <div class="wrap" lang="de">
   <header class="top">
-    <div>
-      <h1>Mineralbestimmung nach äußeren Kennzeichen</h1>
-      <p class="src">Alle 24 Tabellen aus Tennyson (1981), überarbeitet von Herting-Agthe &amp; Agthe (TU Berlin, 1998). Mineralien, die das Original in mehreren Tabellen führt, erscheinen auch hier mehrfach.</p>
+    <div class="kopf">
+      <h1>Mineralbestimmung <span class="h1-zu">nach äußeren Kennzeichen</span></h1>
+      <p class="src">Nach den Bestimmungstabellen von Tennyson (1981), bearbeitet von Herting-Agthe &amp; Agthe, TU Berlin 1998</p>
     </div>
     <div class="km-stil" role="group" aria-label="Darstellung der Kristallmodelle">
-      <button type="button" data-km-stil="holz"><span class="dot holz"></span>Holzmodell</button>
-      <button type="button" data-km-stil="buch"><span class="dot buch"></span>Lehrbuch</button>
+      <button type="button" data-km-stil="holz" title="Kristallmodelle als Holzmodell" aria-label="Holzmodell"><svg class="ico holz" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="#c8915a"/><path d="M10 10 17 6v8l-7 4z" fill="#9a6232"/><path d="M10 2 17 6l-7 4-7-4z" fill="#e6bd88"/></svg><span class="lab">Holzmodell</span></button>
+      <button type="button" data-km-stil="buch" title="Kristallmodelle als Lehrbuchzeichnung" aria-label="Lehrbuch"><svg class="ico buch" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6zM3 6l7 4 7-4M10 10v8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="lab">Lehrbuch</span></button>
     </div>
   </header>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="maser" patternUnits="userSpaceOnUse" width="256" height="256"><image id="maser-bild" width="256" height="256"/></pattern></defs></svg>
 
   <nav class="views" role="tablist" aria-label="Ansicht">
-    <button type="button" role="tab" id="tab-schluessel" aria-controls="view-schluessel">Geführt bestimmen</button>
-    <button type="button" role="tab" id="tab-tabelle" aria-controls="view-tabelle">Alle Tabellen</button>
+    <button type="button" role="tab" id="tab-schluessel" aria-controls="view-schluessel"><span class="t-lang">Geführt bestimmen</span><span class="t-kurz">Bestimmen</span></button>
+    <button type="button" role="tab" id="tab-tabelle" aria-controls="view-tabelle"><span class="t-lang">Alle Tabellen</span><span class="t-kurz">Tabellen</span></button>
+    <button type="button" role="tab" id="tab-wissen" aria-controls="view-wissen">Nachschlagen</button>
   </nav>
 
   <section id="view-schluessel" role="tabpanel" aria-labelledby="tab-schluessel">
     <div class="key">
       <div class="key-side">
-        <div class="path" id="kpath"></div>
-        <div class="qcard" id="kq"></div>
+        <div class="res-bar">
+          <div>
+            <p class="ktitle">Geführte Bestimmung</p>
+            <div class="count" id="kstand"></div>
+          </div>
+        </div>
+        <div class="qbox">
+          <div class="path" id="kpath"></div>
+          <div class="qcard" id="kq"></div>
+        </div>
+        <details class="kkarte" id="kkarte" open>
+          <summary><span>Bestimmungsschlüssel</span><span class="kk-stand" id="kkstand"></span><span class="chev" aria-hidden="true">▾</span></summary>
+          <div id="kkbild"></div>
+        </details>
       </div>
-      <div class="res">
+      <div class="res" id="kres">
         <div class="res-bar">
           <div>
             <p class="ktitle" id="ktitle"></p>
@@ -318,6 +490,44 @@ table.vgl { font-size: 13.5px; background: var(--panel); }
         <div class="list" id="klist" role="list"></div>
         <details class="aus" id="kaus" hidden></details>
       </div>
+    </div>
+    <button type="button" class="kpille" id="kpille"></button>
+  </section>
+
+  <section id="view-wissen" role="tabpanel" aria-labelledby="tab-wissen" hidden>
+    <div class="wissen">
+      <section class="w-block w-mohs"><h2>Härteskala nach Mohs</h2><p class="hint">Jedes Mineral ritzt die mit niedrigerer Zahl. Darunter die Hilfsmittel aus der Ritzprobe.</p><div id="wmohs"></div></section>
+      <section class="w-block"><h2>Strichfarben</h2><p class="hint">Der Strich auf der unglasierten Porzellantafel – die fünf Gruppen des Bestimmungsschlüssels.</p><div id="wstrich" class="w-raster"></div></section>
+      <section class="w-block"><h2>Glanzarten</h2><p class="hint">An einer frischen Fläche im Licht prüfen. Die Zahl nennt die Einträge mit dieser Glanzart.</p><div id="wglanz" class="w-raster"></div></section>
+      <section class="w-block"><h2>Silikatklassen</h2><p class="hint">Wie die SiO₄-Tetraeder verknüpft sind, mit Beispielen aus den Tabellen.</p><div id="wsil" class="w-raster sil"></div></section>
+      <div class="extra">
+    <section>
+      <h2>Farbvarietäten von Edelsteinqualität</h2>
+      <div class="tw"><table id="gems"><thead><tr><th>Mineral</th><th>Farbe</th><th>Edelstein</th></tr></thead><tbody></tbody></table></div>
+      <h2 style="margin-top:16px">Lichteffekte</h2>
+      <div class="tw"><table id="fx"><tbody></tbody></table></div>
+    </section>
+    <section>
+      <h2>Abkürzungen</h2>
+      <dl class="abk">
+        <dt>Dgl</dt><dd>Diamantglanz (z. B. helle Zinkblende)</dd>
+        <dt>Glgl</dt><dd>Glasglanz (z. B. Quarz auf gewachsenen Flächen)</dd>
+        <dt>Fgl</dt><dd>Fettglanz (z. B. Quarz auf Bruchflächen)</dd>
+        <dt>Hgl</dt><dd>Harzglanz (z. B. Schwefel)</dd>
+        <dt>Mgl</dt><dd>Metallglanz (z. B. Pyrit)</dd>
+        <dt>Pmgl</dt><dd>Perlmuttglanz (z. B. Gips auf Spaltflächen)</dd>
+        <dt>Sgl</dt><dd>Seidenglanz (feinfaserige Aggregate)</dd>
+        <dt>Sp.</dt><dd>Spaltbarkeit, Spaltfläche</dd>
+        <dt>Agg.</dt><dd>Aggregat(e)</dd>
+        <dt>angel.</dt><dd>angelaufen</dd>
+        <dt>x / xx</dt><dd>idiomorpher Einkristall / idiomorphe Kristalle</dd>
+        <dt>ps.</dt><dd>pseudo</dd>
+        <dt>vollk.</dt><dd>vollkommen</dd>
+        <dt>∢</dt><dd>Winkel zwischen den Spaltflächen</dd>
+      </dl>
+      <p class="hint" style="margin-top:12px">Gelbe Hinweise in der Detailansicht markieren Stellen, an denen das Original einen Druckfehler enthält oder nur Wiederholungszeichen setzt.</p>
+    </section>
+  </div>
     </div>
   </section>
 
@@ -407,38 +617,14 @@ table.vgl { font-size: 13.5px; background: var(--panel); }
   </div>
   </section>
 
-      <div class="extra">
-    <section>
-      <h2>Farbvarietäten von Edelsteinqualität</h2>
-      <div class="tw"><table id="gems"><thead><tr><th>Mineral</th><th>Farbe</th><th>Edelstein</th></tr></thead><tbody></tbody></table></div>
-      <h2 style="margin-top:16px">Lichteffekte</h2>
-      <div class="tw"><table id="fx"><tbody></tbody></table></div>
-    </section>
-    <section>
-      <h2>Abkürzungen</h2>
-      <dl class="abk">
-        <dt>Dgl</dt><dd>Diamantglanz (z. B. helle Zinkblende)</dd>
-        <dt>Glgl</dt><dd>Glasglanz (z. B. Quarz auf gewachsenen Flächen)</dd>
-        <dt>Fgl</dt><dd>Fettglanz (z. B. Quarz auf Bruchflächen)</dd>
-        <dt>Hgl</dt><dd>Harzglanz (z. B. Schwefel)</dd>
-        <dt>Mgl</dt><dd>Metallglanz (z. B. Pyrit)</dd>
-        <dt>Pmgl</dt><dd>Perlmuttglanz (z. B. Gips auf Spaltflächen)</dd>
-        <dt>Sgl</dt><dd>Seidenglanz (feinfaserige Aggregate)</dd>
-        <dt>Sp.</dt><dd>Spaltbarkeit, Spaltfläche</dd>
-        <dt>Agg.</dt><dd>Aggregat(e)</dd>
-        <dt>angel.</dt><dd>angelaufen</dd>
-        <dt>x / xx</dt><dd>idiomorpher Einkristall / idiomorphe Kristalle</dd>
-        <dt>ps.</dt><dd>pseudo</dd>
-        <dt>vollk.</dt><dd>vollkommen</dd>
-        <dt>∢</dt><dd>Winkel zwischen den Spaltflächen</dd>
-      </dl>
-      <p class="hint" style="margin-top:12px">Gelbe Hinweise in der Detailansicht markieren Stellen, an denen das Original einen Druckfehler enthält oder nur Wiederholungszeichen setzt.</p>
-    </section>
-  </div>
+  <footer class="fuss">
+    <p><b>Grundlage:</b> Mineralbestimmungstabellen nach äußeren Kennzeichen von Tennyson (1981), überarbeitet von Susanne Herting-Agthe und Christian Agthe (TU Berlin, 1998), Tabellen A 1.1 a bis B 3.3. Mineralien, die das Original in mehreren Tabellen führt, erscheinen auch hier mehrfach. Die Kristallmodelle zeigen berechnete Idealformen.</p>
+  </footer>
 </div>
 
 <script>
 const DATA = __DATA__;
+const MOHS_FOTO = __MOHS__;   // Fotos der Mohs-Minerale, eingebettet von build.py
 const rows = DATA.rows.map((r, i) => Object.assign(r, { i }));
 
 const STRICH = [
@@ -535,22 +721,59 @@ function filtered() {
   return out.sort(cmp);
 }
 
+/* Formeln: Unicode-Tief- und Hochzahlen der Transkription als echte <sub>/<sup> */
+const TIEF = "₀₁₂₃₄₅₆₇₈₉", HOCH = "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻", HOCH_ = "0123456789+−";
+function formelHTML(f) {
+  return esc(f)
+    .replace(/[₀-₉]+/g, m => `<sub>${[...m].map(c => TIEF.indexOf(c)).join("")}</sub>`)
+    .replace(/[⁰¹²³⁴-⁹⁺⁻]+/g, m => `<sup>${[...m].map(c => HOCH_[HOCH.indexOf(c)]).join("")}</sup>`);
+}
+
+/* Farbpunkte vor Farbe und Strich (Gruppen aus quellen/merkmale.py) */
+const FARBTON = { W: "#f6f5ef", G: "#9aa0a3", Y: "#e2bd3a", R: "#c8463a", B: "#8a5a2e", N: "#3e8d57", L: "#4c66c6", S: "#25292b" };
+function punkte(codes, metall) {
+  if (!codes) return "";
+  if (codes.length >= 7) return `<span class="pkt" aria-hidden="true"><i class="bunt"></i></span>`;
+  return `<span class="pkt${metall ? " mt" : ""}" aria-hidden="true">${[...codes].map(c => `<i style="--c:${FARBTON[c]}"></i>`).join("")}</span>`;
+}
+function strichProbe(codes) {
+  if (!codes) return "";
+  const f = [...codes].map(c => FARBTON[c]);
+  return `<span class="pkt strich" aria-hidden="true"><i style="background:${f.length > 1 ? `linear-gradient(90deg, ${f.join(", ")})` : f[0]}"></i></span>`;
+}
+
+/* Liste mit Zwischenüberschriften je Tabelle, wie im gedruckten Heft */
+function gruppeHTML(tab, n) {
+  const t = tabTitle[tab];
+  return `<div class="tgrp" role="presentation"><span class="tg-sw" style="background:${SW[t.strichgr]}"></span><b class="tg-tab">${esc(tab.replace(" (Forts.)", ""))}</b>${/Forts/.test(tab) ? `<span class="tg-f">Fortsetzung</span>` : ""}<span class="tg-n">${n} ${n === 1 ? "Eintrag" : "Einträge"} · S. ${t.seite}</span><span class="tg-t">${esc(t.titel.split(/, (?=Strich|H |keine|Spaltbarkeit|Kristalle)/).join(" · "))}</span></div>`;
+}
+function listeHTML(res, gruppieren) {
+  if (!gruppieren) return res.map(rowHTML).join("");
+  const n = {}; res.forEach(r => n[r.tab] = (n[r.tab] || 0) + 1);
+  let akt = null, out = "";
+  for (const r of res) {
+    if (r.tab !== akt) { akt = r.tab; out += gruppeHTML(r.tab, n[r.tab]); }
+    out += rowHTML(r);
+  }
+  return out;
+}
+
 function rowHTML(r) {
   const l = (r.hmin - 1) / 9 * 100, w = Math.max((r.hmax - r.hmin) / 9 * 100, 0);
   const open = st.open.has(r.i);
   const auch = r.auch.length ? r.auch.map(t => `<button type="button" class="jump" data-tab="${esc(t)}">Tab. ${esc(t)}</button>`).join("") : "";
   return `<div class="row cols" role="listitem" tabindex="0" data-i="${r.i}" aria-expanded="${open}">
     <div class="modell" title="Kristallmodell (Idealform)">${KM.thumb(r)}<span class="km-cap">${KM.caption(r)}</span></div>
-    <div class="nm"><a class="nm-link" href="${esc(r.mindat)}" target="_blank" rel="noopener" title="${esc(r.mindat_en)} auf mindat.org öffnen">${esc(r.name)}<span class="ext" aria-hidden="true">↗</span></a>${r.syn ? `<span class="syn">${esc(r.syn)}</span>` : ""}<span class="fo-in">${esc(r.formel)}</span></div>
-    <div class="fo">${esc(r.formel)}</div>
-    <div class="cell h"><span class="lbl">H</span><span class="num">${esc(r.H)}<span class="hbar" aria-hidden="true"><i style="left:${l}%;width:${w}%"></i></span></span></div>
+    <div class="nm"><a class="nm-link" href="${esc(r.mindat)}" target="_blank" rel="noopener" title="${esc(r.mindat_en)} auf mindat.org öffnen">${esc(r.name)}<span class="ext" aria-hidden="true">↗</span></a>${r.syn ? `<span class="syn">${esc(r.syn)}</span>` : ""}<span class="fo-in">${formelHTML(r.formel)}</span></div>
+    <div class="fo">${formelHTML(r.formel)}</div>
+    <div class="cell h"><span class="lbl">H</span><span class="num">${esc(r.H)}<span class="hbar" aria-hidden="true" title="Ritzhärte: Fingernagel 2½ · Kupfermünze 3½ · Messer 5½"><i style="left:${l}%;width:${w}%"></i><b style="left:16.67%"></b><b style="left:27.78%"></b><b style="left:50%"></b></span></span></div>
     <div class="cell d"><span class="lbl">D</span><span class="num">${esc(r.D)}</span></div>
-    <div class="cell"><span class="lbl">Farbe</span><span>${esc(r.farbe)}</span></div>
-    <div class="cell"><span class="lbl">Strich</span><span>${esc(r.strich)}</span></div>
+    <div class="cell"><span class="lbl">Farbe</span><span>${punkte(r.fb.f, r.glanzgr === "A")}${esc(r.farbe)}</span></div>
+    <div class="cell"><span class="lbl">Strich</span><span>${strichProbe(r.fb.sf)}${esc(r.strich)}</span></div>
     <div class="cell"><span class="lbl">Glanz</span><span>${esc(r.glanz)}</span></div>
     <div class="cell"><span class="lbl">Spaltb.</span><span>${esc(r.spalt)}</span></div>
     <div class="tab" title="Seite ${r.seite}">${esc(r.tab.replace(" (Forts.)", ""))}<span class="syn">S. ${r.seite}</span></div>
-    ${open ? `<div class="detail">${KM.html(r)}<dl class="d-dl">
+    ${open ? `<div class="detail">${KM.html(r, `<dl class="d-dl">
       <div><dt>Kristallsystem, -klasse</dt><dd>${esc(r.system)}</dd></div>
       <div><dt>Ausbildung, Kristallform</dt><dd>${esc(r.ausb)}</dd></div>
       <div><dt>Bemerkungen</dt><dd>${esc(r.bem)}</dd></div>
@@ -558,7 +781,7 @@ function rowHTML(r) {
       <div><dt>Weitere Informationen</dt><dd><a href="${esc(r.mindat)}" target="_blank" rel="noopener">${esc(r.mindat_en)} auf mindat.org</a></dd></div>
       ${auch ? `<div><dt>Auch aufgeführt in</dt><dd>${auch}</dd></div>` : ""}
       ${r.anm ? `<div class="anm">Hinweis zur Transkription: ${esc(r.anm)}</div>` : ""}
-    </dl></div>` : ""}
+    </dl>`)}</div>` : ""}
   </div>`;
 }
 
@@ -575,7 +798,9 @@ function update() {
     <div><button type="button" data-sort="d" data-active="${st.sort === "d"}">D</button></div>
     <div>Farbe</div><div>Strich</div><div>Glanz</div><div>Spaltb./Bruch</div>
     <div><button type="button" data-sort="orig" data-active="${st.sort === "orig"}">Tab.</button></div></div>`;
-  $("list").innerHTML = head + (res.length ? res.map(rowHTML).join("") :
+  const gr = st.sort === "orig";
+  $("list").classList.toggle("gr", gr);
+  $("list").innerHTML = head + (res.length ? listeHTML(res, gr) :
     `<div class="empty">Kein Mineral passt zu allen gewählten Merkmalen. Lockere den Härtebereich oder entferne einen Filter.</div>`);
   $("sort").value = st.sort;
 }
@@ -708,11 +933,87 @@ const HORDER = { A1: ["≤ 4", "≥ 4"], A2: ["≤ 4", "≥ 4"], B1: ["< 3", "3�
 const SW = Object.fromEntries(STRICH.map(s => [s.k, s.sw]));
 SW.B2 = "linear-gradient(90deg,#d9b13b,#a8322a,#6b4423,#222)";
 const MOHS = ["Talk", "Gips", "Calcit", "Fluorit", "Apatit", "Orthoklas", "Quarz", "Topas", "Korund", "Diamant"];
-const ks = { ans: {} };   // ans[k] = Wert oder "?" für „nicht sicher“; Feinbestimmung siehe FB
+// ans[k] = Wert oder "?" für „nicht sicher“; zeig: Kandidatenliste auf dem Handy offen (null = automatisch); Feinbestimmung siehe FB
+const ks = { ans: {}, zeig: null };
 
 const tabTitle = Object.fromEntries(DATA.tables.map(t => [t.tab, t]));
 const matches = (leaf, ans) => Object.entries(ans).every(([k, v]) => v === "?" || leaf[k] === undefined || leaf[k] === v);
 const leafRows = leaves => { const tabs = new Set(leaves.flatMap(l => l.tabs)); return rows.filter(r => tabs.has(r.tab)); };
+
+/* ---------- Schlüsselkarte: der ganze Schlüssel als Baum, der eigene Weg hervorgehoben ---------- */
+const KK = (() => {
+  const U = 12, KOPF = 16;     // Höhe je Tabelle, Kopfzeile
+  const SP = [                  // Spalten: Schlüssel, x, Breite, Beschriftung
+    { k: "g", x: 0, w: 20, t: "Glanz" }, { k: "s", x: 22, w: 92, t: "Strich" }, { k: "h", x: 116, w: 46, t: "Härte" },
+    { k: "sp", x: 164, w: 62, t: "Spaltb." }, { k: "tab", x: 228, w: 160, t: "Tabelle" }];
+  const W = 388, H = KOPF + LEAVES.length * U;
+  const KURZ = {
+    g: { A: "metallisch", B: "nichtmetallisch" },
+    s: { A1: "weiß – schwarz", A2: "gelb, rot, braun", B1: "farblos, weiß", B2: "gelb, rot, braun", B3: "grün, blau" },
+    sp: { deutlich: "deutlich", keine: "keine" },
+  };
+  const FORM = { tafelig: "tafelig", stengelig: "stengelig" };
+  const ebenen = ["g", "s", "h", "sp"];
+  // Knoten: zusammenhängende Blätter mit gleichem Weg bis zur Ebene
+  function knoten() {
+    const out = [];
+    ebenen.forEach((k, e) => {
+      let start = 0;
+      for (let i = 1; i <= LEAVES.length; i++) {
+        const gleich = i < LEAVES.length && ebenen.slice(0, e + 1).every(q => LEAVES[i][q] === LEAVES[start][q]);
+        if (!gleich) {
+          if (LEAVES[start][k] !== undefined) out.push({ k, e, v: LEAVES[start][k], von: start, bis: i, blatt: LEAVES.slice(start, i) });
+          start = i;
+        }
+      }
+    });
+    return out;
+  }
+  const KN = knoten();
+  // Reicht der Knoten bis zur Tabellenspalte, weil die Folgeebenen fehlen (z. B. A 2.1 ohne Spaltbarkeit)?
+  const breite = n => {
+    const folg = ebenen.slice(n.e + 1).filter(q => n.blatt.some(l => l[q] !== undefined));
+    const sp = SP[n.e], ende = folg.length ? sp.x + sp.w : SP[4].x - 2;
+    return ende - sp.x;
+  };
+  function svg(leaves, curK) {
+    const moegl = new Set(leaves);
+    const pfad = l => { const p = {}; ebenen.concat("f").forEach(q => { if (l[q] !== undefined) p[q] = l[q]; }); return p; };
+    let o = `<svg viewBox="0 0 ${W} ${H}" class="kk-svg" role="img" aria-label="Bestimmungsschlüssel mit dem bisherigen Weg">`;
+    SP.forEach(c => { o += `<text x="${c.x + (c.k === "g" ? 0 : 2)}" y="10" class="kk-kopf${c.k === curK ? " jetzt" : ""}">${c.k === "g" ? "" : c.t}${c.k === curK ? " ?" : ""}</text>`; });
+    for (const n of KN) {
+      const y = KOPF + n.von * U, h = (n.bis - n.von) * U, x = SP[n.e].x, w = breite(n);
+      const da = n.blatt.some(l => moegl.has(l));
+      const gewaehlt = ks.ans[n.k] === n.v;
+      const cls = gewaehlt && da ? "weg" : da ? "offen" : "aus";
+      const ziel = {}; ebenen.slice(0, n.e + 1).forEach(q => ziel[q] = n.blatt[0][q]);
+      o += `<g class="kk-k ${cls}" data-kk="${esc(JSON.stringify(ziel))}"><title>${esc(SP[n.e].t)}: ${esc(OPT[n.k][n.v][0])}</title>`;
+      o += `<rect x="${x}" y="${y + 0.5}" width="${w}" height="${h - 1}" rx="2.5"/>`;
+      if (n.k === "g") o += `<text transform="translate(${x + 13.5} ${y + h / 2}) rotate(-90)" text-anchor="middle">${KURZ.g[n.v]}</text>`;
+      else if (n.k === "s") o += `<rect class="kk-sw" x="${x + 4}" y="${y + h / 2 - 4.5}" width="9" height="9" rx="1.5" fill="${SW[n.v].startsWith("linear") ? "#a8322a" : SW[n.v]}"/><text x="${x + 17}" y="${y + h / 2 + 3.3}">${KURZ.s[n.v]}</text>`;
+      else o += `<text x="${x + 4}" y="${y + h / 2 + 3.3}">${esc(n.k === "h" ? n.v : KURZ.sp[n.v])}</text>`;
+      o += `</g>`;
+    }
+    LEAVES.forEach((l, i) => {
+      const y = KOPF + i * U, da = moegl.has(l), ziel = moegl.size === 1 && da;
+      const nr = leafRows([l]).length;
+      o += `<g class="kk-k kk-blatt ${ziel ? "weg" : da ? "offen" : "aus"}" data-kk="${esc(JSON.stringify(pfad(l)))}"><title>Tabelle ${esc(l.tabs.join(", "))}: ${nr} Einträge</title>
+        <rect x="${SP[4].x}" y="${y + 0.5}" width="${SP[4].w}" height="${U - 1}" rx="2.5"/>
+        <text x="${SP[4].x + 4}" y="${y + 8.8}" class="kk-tab">${esc(l.tabs[0].replace(" (Forts.)", ""))}${l.f ? ` · ${FORM[l.f]}` : ""}</text>
+        <text x="${SP[4].x + SP[4].w - 4}" y="${y + 8.8}" text-anchor="end" class="kk-n">${nr}</text></g>`;
+    });
+    return o + `</svg>`;
+  }
+  return { svg };
+})();
+
+/* Wie viele Fragen hat der Schlüssel auf den noch offenen Wegen? */
+function fragenZahl(leaves) {
+  const fertig = STEPS.filter(s => s.k in ks.ans).length;
+  const rest = leaves.map(l => STEPS.filter(s => !(s.k in ks.ans) && l[s.k] !== undefined).length);
+  const a = fertig + Math.min(...rest), b = fertig + Math.max(...rest);
+  return a === b ? `${a}` : `${a}–${b}`;
+}
 
 function currentStep(leaves) {
   for (const s of STEPS) {
@@ -725,6 +1026,7 @@ function currentStep(leaves) {
 
 function answer(k, v) {
   ks.ans[k] = v;
+  ks.zeig = null;
   FB.reset();
   renderKey();
   if (window.matchMedia("(max-width: 900px)").matches) $("kq").scrollIntoView({ block: "nearest" });
@@ -732,7 +1034,7 @@ function answer(k, v) {
 function undoFrom(k) {
   const idx = STEPS.findIndex(s => s.k === k);
   STEPS.slice(idx).forEach(s => delete ks.ans[s.k]);
-  FB.reset(); renderKey();
+  ks.zeig = null; FB.reset(); renderKey();
 }
 
 function renderKey() {
@@ -748,8 +1050,16 @@ function renderKey() {
     const lab = v === "?" ? "nicht sicher" : OPT[s.k][v][0];
     return `<button type="button" class="crumb" data-undo="${s.k}" title="Antwort ändern"><small>${s.short}</small>${esc(lab)}<span class="x" aria-hidden="true">×</span></button>`;
   });
-  if (fein) crumbs.push(...FB.crumbs(basis));
-  $("kpath").innerHTML = crumbs.length ? crumbs.join('<span class="sep" aria-hidden="true">›</span>') : `<span class="hint">Beantworte die Fragen der Reihe nach. Jede Antwort grenzt die Kandidaten rechts ein.</span>`;
+  const sep = '<span class="sep" aria-hidden="true">›</span>';
+  const fbc = fein ? FB.crumbs(basis) : [];
+  $("kpath").innerHTML = crumbs.length
+    ? `<div class="pz"><span class="pz-l">Schlüssel</span>${crumbs.join(sep)}</div>${fbc.length ? `<div class="pz fein"><span class="pz-l">Feinbestimmung</span>${fbc.join(sep)}</div>` : ""}`
+    : "";
+  // Schlüsselkarte und Fortschritt
+  $("kkbild").innerHTML = KK.svg(leaves, cur ? cur.s.k : null);
+  $("kstand").textContent = cur ? `Frage ${STEPS.filter(s => s.k in ks.ans).length + 1} von ${fragenZahl(leaves)}`
+    : fein ? `Feinbestimmung · ${leaves.length === 1 ? `Tabelle ${leaves[0].tabs[0].replace(" (Forts.)", "")}` : `${leaves.length} Tabellen`}` : "";
+  $("kkstand").textContent = cur ? `Frage ${STEPS.filter(s => s.k in ks.ans).length + 1} von ${fragenZahl(leaves)}` : leaves.length === 1 ? `Tabelle ${leaves[0].tabs[0].replace(" (Forts.)", "")}` : `${leaves.length} Tabellen`;
 
   // Frage oder Abschluss
   if (cur) {
@@ -761,7 +1071,7 @@ function renderKey() {
       return `<button type="button" class="opt${sw ? "" : " nosw"}" data-k="${cur.s.k}" data-v="${esc(v)}">
         ${sw ? `<span class="sw" style="background:${sw}"></span>` : ""}<span class="ot">${esc(t)}</span><span class="oc">${cnt}</span>${d ? `<span class="od">${esc(d)}</span>` : ""}</button>`;
     }).join("");
-    $("kq").innerHTML = `<div class="qnum">Frage ${n}</div><h2>${cur.s.t}</h2><p class="qhelp">${cur.s.help}</p>
+    $("kq").innerHTML = `<div class="qnum">Frage ${n} · ${cur.s.short}</div><h2>${cur.s.t}</h2><p class="qhelp">${cur.s.help}</p>
       ${cur.s.mohs ? `<div class="mohsref" aria-label="Mohssche Härteskala">${MOHS.map((m, i) => `<span><b>${i + 1}</b>${m}</span>`).join("")}</div>` : ""}
       <div class="opts">${opts}
         <button type="button" class="opt nosw unsure" data-k="${cur.s.k}" data-v="?"><span class="ot">nicht sicher</span><span class="oc">${leafRows(leaves).length}</span><span class="od">beide Wege offen lassen</span></button>
@@ -800,12 +1110,20 @@ function renderKey() {
   renderList();
 
   FB.nebenbei(basis, C, fein);
+  // Handy: Liste erst auf Wunsch zeigen, in der Feinbestimmung automatisch
+  const zeig = ks.zeig ?? fein;
+  document.querySelector("#view-schluessel .key").classList.toggle("zu", !zeig);
+  $("kpille").dataset.zeig = zeig;
+  $("kpille").innerHTML = zeig ? `<span aria-hidden="true">↑</span> Zur Frage`
+    : `<b>${C.length}</b> ${C.length === 1 ? "Kandidat" : "Kandidaten"} ansehen <span aria-hidden="true">↓</span>`;
   function renderList() {
     const res = C;
     const tabs = new Set(res.map(r => r.tab.replace(" (Forts.)", "")));
     $("kcount").innerHTML = `<b>${res.length}</b> ${res.length === 1 ? "Eintrag" : "Einträge"} in <b>${tabs.size}</b> ${tabs.size === 1 ? "Tabelle" : "Tabellen"}`;
     const head = `<div class="head cols" aria-hidden="true"><div></div><div>Name</div><div class="hfo">Formel</div><div>H</div><div>D</div><div>Farbe</div><div>Strich</div><div>Glanz</div><div>Spaltb./Bruch</div><div>Tab.</div></div>`;
-    $("klist").innerHTML = head + (res.length ? res.map(rowHTML).join("") :
+    const gr = tabs.size > 1;
+    $("klist").classList.toggle("gr", gr);
+    $("klist").innerHTML = head + (res.length ? listeHTML(gr ? [...res].sort((a, b) => a.i - b.i) : res, gr) :
       `<div class="empty">Kein Eintrag passt zu allen Antworten. Nimm oben im Weg eine Antwort zurück.</div>`);
   }
 }
@@ -818,14 +1136,59 @@ $("kq").addEventListener("click", e => {
   }
   const o = e.target.closest(".opt"); if (o) { answer(o.dataset.k, o.dataset.v); return; }
   const a = e.target.closest("[data-alt]"); if (a) { const { k, v } = JSON.parse(a.dataset.alt); const idx = STEPS.findIndex(s => s.k === k); STEPS.slice(idx + 1).forEach(s => delete ks.ans[s.k]); ks.ans[k] = v; FB.reset(); renderKey(); return; }
-  if (e.target.closest("[data-restart]")) { ks.ans = {}; FB.reset(); renderKey(); }
+  if (e.target.closest("[data-restart]")) { ks.ans = {}; ks.zeig = null; FB.reset(); renderKey(); }
+});
+$("kkbild").addEventListener("click", e => {
+  const k = e.target.closest("[data-kk]"); if (!k) return;
+  ks.ans = JSON.parse(k.dataset.kk); ks.zeig = null; FB.reset(); renderKey();
+});
+if (window.matchMedia("(max-width: 900px)").matches) $("kkarte").open = false;
+$("kpille").addEventListener("click", () => {
+  if ($("kpille").dataset.zeig === "true") { $("kq").scrollIntoView({ block: "start", behavior: "smooth" }); return; }
+  ks.zeig = true; renderKey();
+  $("kres").scrollIntoView({ block: "start", behavior: "smooth" });
 });
 $("kpath").addEventListener("click", e => {
   const f = e.target.closest("[data-fb-undo]"); if (f) { FB.zurueck(+f.dataset.fbUndo); renderKey(); return; }
   const c = e.target.closest("[data-undo]"); if (c) undoFrom(c.dataset.undo);
 });
 
-function rerender() { update(); renderKey(); }
+function rerender() { update(); renderKey(); if (!$("view-wissen").hidden) renderWissen(); }
+
+/* ---------- Nachschlagen: Mohs-Skala, Strich, Glanz, Silikatklassen ---------- */
+const MOHS_W = [["Talk", "fettig, mit dem Fingernagel schabbar"], ["Gips", "Fingernagel ritzt"], ["Calcit", "Kupfermünze ritzt"], ["Fluorit", "Messer ritzt leicht"],
+  ["Apatit", "Messer ritzt noch"], ["Orthoklas", "ritzt Glas schwach"], ["Quarz", "ritzt Glas leicht"], ["Topas", "ritzt Quarz"], ["Korund", "ritzt Topas"], ["Diamant", "härtestes Mineral"]];
+const WERKZEUG = [["Fingernagel", 2.5], ["Kupfermünze", 3.5], ["Taschenmesser, Glas", 5.5], ["Stahlfeile", 6.5]];
+const GLANZ_W = [
+  ["mt", "Metallglanz", "spiegelt wie poliertes Metall, undurchsichtig", "Pyrit, Bleiglanz"],
+  ["d", "Diamantglanz", "sehr lebhaft, funkelnd, hohe Lichtbrechung", "Zinkblende, Cerussit"],
+  ["gl", "Glasglanz", "wie Fensterglas, häufigste Glanzart", "Quarz, Calcit"],
+  ["f", "Fett- und Harzglanz", "wie mit Öl bestrichen oder wie Harz", "Schwefel, Nephelin"],
+  ["p", "Perlmuttglanz", "schimmert, meist auf Spaltflächen", "Gips, Muskovit"],
+  ["s", "Seidenglanz", "faserig schimmernd", "Fasergips, Chrysotil"],
+  ["m", "matt", "glanzlos, erdig", "Kaolinit, Limonit"]];
+function renderWissen() {
+  const stil = KM.stilAkt(), zuerst = n => rows.find(r => r.name === n);
+  $("wmohs").innerHTML = `<div class="mohs-reihe">${MOHS_W.map(([n, t], i) => {
+      const r = zuerst(n), f = MOHS_FOTO[String(i + 1).padStart(2, "0")];
+      const bild = f && f.src ? `<img class="mohs-foto" src="${f.src}" alt="${n}, Fundort ${esc(f.fundort)}" title="${n} · ${esc(f.fundort)}" loading="lazy">` : (r ? KM.thumb(r) : "");
+      return `<div class="mohs-k"><b>${i + 1}</b>${bild}<span class="mn">${n}</span><span class="mt">${t}</span></div>`;
+    }).join("")}</div>
+    <div class="mohs-werkzeug" aria-label="Hilfsmittel der Ritzprobe">${WERKZEUG.map(([n, h]) => `<span style="left:${(h - 0.5) * 10}%"><i></i>${n} <b>${String(h).replace(".5", "½")}</b></span>`).join("")}</div>
+    <p class="w-foto">Fotos: Rob Lavinsky, iRocks.com, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.de" target="_blank" rel="noopener">CC BY-SA 3.0</a>, über Wikimedia Commons (${Object.keys(MOHS_FOTO).sort().map(k => MOHS_FOTO[k]).filter(f => f.src).map(f => `<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.datei)}" target="_blank" rel="noopener">${esc(f.datei.replace(/\.jpg$/, ""))}</a>`).join(", ")}), quadratisch zugeschnitten.</p>`;
+  $("wstrich").innerHTML = STRICH.map(g => {
+    const rs = rows.filter(r => r.strichgr === g.k), bsp = [...new Set(rs.map(r => r.name))].slice(0, 4).join(", ");
+    return `<div class="w-karte"><div class="tafel"><i style="background:${g.sw}"></i></div><div><b>${esc(g.t)}</b><span class="w-n">${rs.length} Einträge · ${g.k[0] === "A" ? "metallisch" : "nichtmetallisch"}</span><span class="w-bsp">z. B. ${esc(bsp)}</span></div></div>`;
+  }).join("");
+  $("wglanz").innerHTML = GLANZ_W.map(([k, t, d, b]) => {
+    const n = rows.filter(r => (r.fb.g || []).includes(k)).length;
+    return `<div class="w-karte"><span class="kugel ${k}" aria-hidden="true"></span><div><b>${t}</b><span class="w-d">${d}</span><span class="w-bsp">z. B. ${b} · ${n} Einträge</span></div></div>`;
+  }).join("");
+  $("wsil").innerHTML = KM.SIL_REIHE.map(k => {
+    const S = KM.SILIKAT[k], bsp = (KM.SIL_ZU[k] || []).slice(0, 5).join(", ");
+    return `<div class="w-karte sil"><div class="w-schema">${KM.svgSilikat(k, stil)}</div><div><b>${S.name}</b><span class="w-d">${S.fach} · <span class="w-formel">${formelHTML(S.einheit)}</span></span><span class="w-bsp">z. B. ${esc(bsp)}</span></div></div>`;
+  }).join("");
+}
 
 /* =====================================================================
    Kristallmodelle und Silikatstrukturen
@@ -1506,7 +1869,7 @@ function caption(r) {
 }
 
 /* Detailblock für eine aufgeklappte Zeile */
-function html(r) {
+function html(r, daten = "") {
   const P = poly(r), sil = SIL[r.name];
   if (!zustand.has(r.i)) zustand.set(r.i, { R: START, dreh: false, silTyp: sil || null });
   const Z = zustand.get(r.i);
@@ -1515,16 +1878,18 @@ function html(r) {
     <div class="km-links">
       <div class="buehne"><svg class="km-gross" viewBox="0 0 400 400" role="img" aria-label="Kristallmodell ${esc(r.name)}${P ? ", drehbar" : ""}" tabindex="0"></svg>
         ${P ? `<span class="tipp">Ziehen zum Drehen</span>` : ""}</div>
-      ${P ? `<div class="km-steuer">
-        <button type="button" class="chip" data-km-sym="achsen">Drehachsen</button>
-        <button type="button" class="chip" data-km-sym="spiegel"${P.sym.spiegel.length ? "" : " disabled"}>Spiegelebenen</button>
-        <button type="button" class="chip" data-km-sym="zentrum"${P.sym.inv ? "" : " disabled"}>Symmetriezentrum</button>
-        <button type="button" class="chip" data-km-dreh>Langsam drehen</button>
-        <button type="button" class="chip" data-km-reset>Ausgangsansicht</button></div>
+      ${P ? `<div class="km-steuer" role="toolbar" aria-label="Kristallmodell">
+        <button type="button" class="km-knopf" data-km-sym="achsen" title="Drehachsen zeigen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v13" stroke="currentColor" stroke-width="1.6"/><path d="M8 1 10 3.5 8 6 6 3.5zM8 10l2 2.5L8 15l-2-2.5z" fill="currentColor"/></svg><span>Achsen</span></button>
+        <button type="button" class="km-knopf" data-km-sym="spiegel" title="Spiegelebenen zeigen"${P.sym.spiegel.length ? "" : " disabled"}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 12 5.5 4h9l-4 8z" fill="currentColor" fill-opacity=".35" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg><span>Ebenen</span></button>
+        <button type="button" class="km-knopf" data-km-sym="zentrum" title="Symmetriezentrum zeigen"${P.sym.inv ? "" : " disabled"}><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="1.8" fill="currentColor"/></svg><span>Zentrum</span></button>
+        <span class="km-trenn" aria-hidden="true"></span>
+        <button type="button" class="km-knopf" data-km-dreh title="Langsam drehen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12.8 1.6v3.6H9.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Drehen</span></button>
+        <button type="button" class="km-knopf" data-km-reset title="Ausgangsansicht"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 14 5.5v5L8 14 2 10.5v-5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M2 5.5 8 9l6-3.5M8 9v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Start</span></button></div>
       <div class="km-legende"></div>` : ""}
     </div>
     <div class="km-info">
-      <div><div class="km-h">Kristallmodell</div>
+      ${daten}
+      <div class="km-text"><div class="km-h">Kristallmodell</div>
         ${P ? `<p class="km-p"><b>Klasse ${schoen(P.pg)}</b> · Idealform: ${formen}</p>
           <p class="km-p">${symText(P.sym)}</p>
           <p class="km-klein">Aus Kristallklasse und typischer Tracht berechnet. In der Natur sind die Flächen meist ungleich groß entwickelt.</p>`
@@ -1630,7 +1995,7 @@ function start(neuZeichnen) {
     listenBeobachter.observe(l, { childList: true });
   });
 }
-return { thumb, caption, html, start, zeichneOffene, KR, SIL, poly, istDerb,
+return { thumb, caption, html, start, zeichneOffene, KR, SIL, poly, istDerb, svgSilikat, SILIKAT, SIL_REIHE, SIL_ZU,
   polyeder, svgPolyeder, svgDerb, START, stilAkt: () => { if (!farben) themenFarben(); return stil; } };
 })();
 
@@ -1793,7 +2158,7 @@ const FB = (() => {
       ["Ausbildung", r => r.ausb], ["Spaltbarkeit", r => r.spalt],
       ["Salzsäure", r => r.fb.hcl == null ? "keine Angabe" : HCLTEXT[r.fb.hcl] + (r.fb.q === "T" ? " (laut Tabelle)" : "")],
       ["Bemerkungen", r => r.bem], ["Vorkommen", r => r.vork], ["Formel", r => r.formel], ["Kristallsystem", r => r.system]];
-    const zelle = (t, w) => `<tr class="${trennt(t, C) ? "diff" : ""}"><th scope="row">${t}</th>${w.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`;
+    const zelle = (t, w) => `<tr class="${trennt(t, C) ? "diff" : ""}"><th scope="row">${t}</th>${w.map(x => `<td>${t === "Formel" ? formelHTML(x) : esc(x)}</td>`).join("")}</tr>`;
     return `<h2>${C.length === 1 ? `Ergebnis: ${esc(C[0].name)}` : `Vergleich der letzten ${C.length} Kandidaten`}</h2>
       ${C.length > 1 ? `<p class="hint"><i class="mk"></i>Merkmale, an denen sich die Kandidaten am Handstück unterscheiden lassen. Die Bemerkungen der Tabelle nennen oft direkt das Unterscheidungsmerkmal.</p>` : ""}
       <div class="vgl-scroll"><table class="vgl"><thead><tr><th></th>${C.map(r => `<th scope="col">${KM.thumb(r)}<div class="nm">${esc(r.name)}</div><div class="tab">${esc(r.tab)}, S. ${r.seite}</div></th>`).join("")}</tr></thead>
@@ -1816,17 +2181,19 @@ const FB = (() => {
 
 /* ---------- Ansichten ---------- */
 function setView(v) {
-  const key = v !== "tabelle";
-  $("view-schluessel").hidden = !key; $("view-tabelle").hidden = key;
-  $("tab-schluessel").setAttribute("aria-selected", key); $("tab-tabelle").setAttribute("aria-selected", !key);
-  try { localStorage.setItem("mb-view", key ? "schluessel" : "tabelle"); } catch (e) {}
-  update(); renderKey();
+  if (!["schluessel", "tabelle", "wissen"].includes(v)) v = "schluessel";
+  [["schluessel", "view-schluessel", "tab-schluessel"], ["tabelle", "view-tabelle", "tab-tabelle"], ["wissen", "view-wissen", "tab-wissen"]].forEach(([k, view, tab]) => {
+    $(view).hidden = k !== v; $(tab).setAttribute("aria-selected", k === v);
+  });
+  try { localStorage.setItem("mb-view", v); } catch (e) {}
+  if (v === "wissen") renderWissen(); else { update(); renderKey(); }
 }
 $("tab-schluessel").addEventListener("click", () => setView("schluessel"));
 $("tab-tabelle").addEventListener("click", () => setView("tabelle"));
+$("tab-wissen").addEventListener("click", () => setView("wissen"));
 
 if (window.matchMedia("(max-width: 900px)").matches) $("pult").open = false;
-let startView = location.hash === "#tabelle" ? "tabelle" : location.hash === "#schluessel" ? "schluessel" : null;
+let startView = { "#tabelle": "tabelle", "#schluessel": "schluessel", "#nachschlagen": "wissen" }[location.hash] || null;
 if (!startView) { try { startView = localStorage.getItem("mb-view"); } catch (e) {} }
 KM.start(rerender);
 setView(startView || "schluessel");
