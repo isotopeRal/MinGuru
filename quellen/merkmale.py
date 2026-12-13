@@ -94,7 +94,7 @@ KORREKTUR = {
     "Sphalerit": dict(form="der wue"), "Cuprit": dict(form="der wue nad"), "Wurtzit": dict(form="nad nie"),
     "Pyrrhotin": dict(form="der taf"), "Nickelin": dict(form="der"), "Löllingit": dict(form="der sae"),
     "Wolframit": dict(form="taf nad"), "Ferberit": dict(form="taf nad"),
-    "Niobit": dict(form="taf"), "Tantalit": dict(form="sae"), "Mangantantalit": dict(form="taf"),
+    "Niobit": dict(form="taf"), "Tantalit": dict(form="sae", strichfarbe="BS"), "Mangantantalit": dict(form="taf"),
     "Rutil": dict(form="sae nad der"), "Kassiterit": dict(form="sae der pyr"), "Hämatit": dict(form="taf der"),
     ("Hämatit", "B 2.3"): dict(form="nie nad der"), "Ilmenit": dict(form="der taf"),
     "Zinkit": dict(form="der"), "Pyrargyrit": dict(form="der sae"), "Proustit": dict(form="der sae"),
@@ -178,4 +178,7 @@ def merkmale(r):
         f = korr["farbe"]
     if "form" in korr:
         form = korr["form"].split()
-    return {"f": f, "g": g, "form": form, "hcl": hcl, "q": q}
+    # Strichfarbe als Farbgruppen (nur für die Farbpunkte in der Liste)
+    sf = "".join(_codes(FARBE, r["strich"]))
+    if "strichfarbe" in korr: sf = korr["strichfarbe"]
+    return {"f": f, "g": g, "form": form, "hcl": hcl, "q": q, "sf": sf}

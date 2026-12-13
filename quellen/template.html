@@ -33,9 +33,21 @@
 body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: var(--s0); line-height: 1.45; }
 .wrap { max-width: 1440px; margin: 0 auto; padding-block: 20px 48px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-header.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-bottom: 18px; }
+header.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; margin-bottom: 14px; }
+.h1-zu { font-weight: 500; color: var(--muted); }
+.fuss { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: var(--s-1); max-width: 90ch; }
+.fuss p { margin: 0; }
+.km-stil .ico { width: 18px; height: 18px; flex: none; }
+.km-stil button[aria-pressed="true"] .ico.buch { color: var(--panel); }
+@media (max-width: 600px) {
+  header.top { flex-wrap: nowrap; margin-bottom: 8px; }
+  h1 { font-size: 23px; }
+  .h1-zu, .src { display: none; }
+  .km-stil .lab { display: none; }
+  .km-stil button { padding: 6px 9px; }
+}
 h1 { font-family: var(--f-display); font-weight: 650; font-size: var(--s3); line-height: 1.15; margin: 0; text-wrap: balance; }
-.src { color: var(--muted); font-size: var(--s-1); max-width: 62ch; margin: 4px 0 0; }
+.src { color: var(--muted); font-size: var(--s-1); margin: 4px 0 0; }
 .layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; align-items: start; }
 @media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } }
 
@@ -79,7 +91,7 @@ input[type="search"], input[type="number"], select { font: inherit; color: var(-
 .count b { font-family: var(--f-mono); font-weight: 500; }
 .sortbox { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
 .sortbox select { width: auto; }
-.list { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; container: list / inline-size; }
+.list { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; overflow: clip; container: list / inline-size; }
 .cols { display: grid; grid-template-columns: minmax(130px,1.25fr) minmax(120px,1.35fr) 92px 58px minmax(110px,1.1fr) minmax(100px,1fr) 78px minmax(110px,1.1fr) 64px; gap: 12px; align-items: baseline; }
 .head { padding: 9px 14px; border-bottom: 1px solid var(--line); font-size: var(--s-1); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
 .head button { all: unset; cursor: pointer; }
@@ -281,17 +293,52 @@ table.vgl { font-size: 13.5px; background: var(--panel); }
   .buehne { max-width: 420px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ---------- Übersichtlichkeit: Farbpunkte, Tabellengruppen, Handy-Liste ---------- */
+.pkt { display: inline-flex; vertical-align: -1px; margin-right: 6px; }
+.pkt i { width: 11px; height: 11px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.22), 0 0 0 1.5px var(--panel); }
+.pkt i + i { margin-left: -3px; }
+.pkt.mt i { background: radial-gradient(circle at 35% 30%, #fff 0 10%, var(--c) 55%, color-mix(in srgb, var(--c) 55%, #000)); }
+.pkt .bunt { background: conic-gradient(#c8463a, #e2bd3a, #3e8d57, #4c66c6, #8a5a2e, #c8463a); }
+.pkt.strich i { width: 17px; height: 7px; border-radius: 5px 2px 5px 2px; vertical-align: 1px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); }
+.tgrp { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px;
+  padding: 9px 14px; background: color-mix(in srgb, var(--accent-soft) 75%, var(--panel)); border-bottom: 1px solid var(--line); font-size: 13px; }
+.tg-sw { width: 14px; height: 14px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); flex: none; }
+.tg-tab { font-family: var(--f-mono); font-size: 13.5px; }
+.tg-f { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.tg-t { color: var(--muted); flex: 1 1 22em; }
+.tg-n { font-size: 12px; color: var(--muted); white-space: nowrap; order: 6; }
+.list.gr .row .tab, .list.gr .head > :last-child { display: none; }
+.list.gr .cols { grid-template-columns: 56px minmax(130px,1.25fr) minmax(120px,1.35fr) 92px 58px minmax(110px,1.1fr) minmax(100px,1fr) 78px minmax(110px,1.1fr); }
+@container list (max-width: 1040px) and (min-width: 761px) {
+  .list.gr .cols { grid-template-columns: 48px minmax(120px,1.3fr) 84px 52px minmax(100px,1fr) minmax(90px,1fr) 72px minmax(100px,1.1fr); }
+}
+@container list (max-width: 760px) {
+  .list.gr .cols { grid-template-columns: minmax(0, 1fr) auto; }
+  .tg-t { flex-basis: 100%; order: 7; }
+  .tg-n { margin-left: auto; order: 4; }
+  .tgrp { gap: 2px 8px; }
+}
+.kpille { display: none; }
+@media (max-width: 900px) {
+  .key.zu .res { display: none; }
+  .kpille { display: inline-flex; align-items: center; gap: 6px; position: fixed; z-index: 20; left: 50%; transform: translateX(-50%);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); font: inherit; font-size: 15px; font-weight: 500; white-space: nowrap;
+    color: var(--panel); background: var(--accent); border: 0; border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0,0,0,.22), 0 1px 3px rgba(0,0,0,.2); }
+  #view-schluessel { padding-bottom: 64px; }
+}
 </style>
 
 <div class="wrap" lang="de">
   <header class="top">
-    <div>
-      <h1>Mineralbestimmung nach äußeren Kennzeichen</h1>
-      <p class="src">Alle 24 Tabellen aus Tennyson (1981), überarbeitet von Herting-Agthe &amp; Agthe (TU Berlin, 1998). Mineralien, die das Original in mehreren Tabellen führt, erscheinen auch hier mehrfach.</p>
+    <div class="kopf">
+      <h1>Mineralbestimmung <span class="h1-zu">nach äußeren Kennzeichen</span></h1>
+      <p class="src">Nach den Bestimmungstabellen von Tennyson (1981), bearbeitet von Herting-Agthe &amp; Agthe, TU Berlin 1998</p>
     </div>
     <div class="km-stil" role="group" aria-label="Darstellung der Kristallmodelle">
-      <button type="button" data-km-stil="holz"><span class="dot holz"></span>Holzmodell</button>
-      <button type="button" data-km-stil="buch"><span class="dot buch"></span>Lehrbuch</button>
+      <button type="button" data-km-stil="holz" title="Kristallmodelle als Holzmodell" aria-label="Holzmodell"><svg class="ico holz" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6z" fill="#c8915a"/><path d="M10 10 17 6v8l-7 4z" fill="#9a6232"/><path d="M10 2 17 6l-7 4-7-4z" fill="#e6bd88"/></svg><span class="lab">Holzmodell</span></button>
+      <button type="button" data-km-stil="buch" title="Kristallmodelle als Lehrbuchzeichnung" aria-label="Lehrbuch"><svg class="ico buch" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 17 6v8l-7 4-7-4V6zM3 6l7 4 7-4M10 10v8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="lab">Lehrbuch</span></button>
     </div>
   </header>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="maser" patternUnits="userSpaceOnUse" width="256" height="256"><image id="maser-bild" width="256" height="256"/></pattern></defs></svg>
@@ -307,7 +354,7 @@ table.vgl { font-size: 13.5px; background: var(--panel); }
         <div class="path" id="kpath"></div>
         <div class="qcard" id="kq"></div>
       </div>
-      <div class="res">
+      <div class="res" id="kres">
         <div class="res-bar">
           <div>
             <p class="ktitle" id="ktitle"></p>
@@ -319,6 +366,7 @@ table.vgl { font-size: 13.5px; background: var(--panel); }
         <details class="aus" id="kaus" hidden></details>
       </div>
     </div>
+    <button type="button" class="kpille" id="kpille"></button>
   </section>
 
   <section id="view-tabelle" role="tabpanel" aria-labelledby="tab-tabelle" hidden>
@@ -435,6 +483,9 @@ table.vgl { font-size: 13.5px; background: var(--panel); }
       <p class="hint" style="margin-top:12px">Gelbe Hinweise in der Detailansicht markieren Stellen, an denen das Original einen Druckfehler enthält oder nur Wiederholungszeichen setzt.</p>
     </section>
   </div>
+  <footer class="fuss">
+    <p><b>Grundlage:</b> Mineralbestimmungstabellen nach äußeren Kennzeichen von Tennyson (1981), überarbeitet von Susanne Herting-Agthe und Christian Agthe (TU Berlin, 1998), Tabellen A 1.1 a bis B 3.3. Mineralien, die das Original in mehreren Tabellen führt, erscheinen auch hier mehrfach. Die Kristallmodelle zeigen berechnete Idealformen.</p>
+  </footer>
 </div>
 
 <script>
@@ -535,6 +586,35 @@ function filtered() {
   return out.sort(cmp);
 }
 
+/* Farbpunkte vor Farbe und Strich (Gruppen aus quellen/merkmale.py) */
+const FARBTON = { W: "#f6f5ef", G: "#9aa0a3", Y: "#e2bd3a", R: "#c8463a", B: "#8a5a2e", N: "#3e8d57", L: "#4c66c6", S: "#25292b" };
+function punkte(codes, metall) {
+  if (!codes) return "";
+  if (codes.length >= 7) return `<span class="pkt" aria-hidden="true"><i class="bunt"></i></span>`;
+  return `<span class="pkt${metall ? " mt" : ""}" aria-hidden="true">${[...codes].map(c => `<i style="--c:${FARBTON[c]}"></i>`).join("")}</span>`;
+}
+function strichProbe(codes) {
+  if (!codes) return "";
+  const f = [...codes].map(c => FARBTON[c]);
+  return `<span class="pkt strich" aria-hidden="true"><i style="background:${f.length > 1 ? `linear-gradient(90deg, ${f.join(", ")})` : f[0]}"></i></span>`;
+}
+
+/* Liste mit Zwischenüberschriften je Tabelle, wie im gedruckten Heft */
+function gruppeHTML(tab, n) {
+  const t = tabTitle[tab];
+  return `<div class="tgrp" role="presentation"><span class="tg-sw" style="background:${SW[t.strichgr]}"></span><b class="tg-tab">${esc(tab.replace(" (Forts.)", ""))}</b>${/Forts/.test(tab) ? `<span class="tg-f">Fortsetzung</span>` : ""}<span class="tg-n">${n} ${n === 1 ? "Eintrag" : "Einträge"} · S. ${t.seite}</span><span class="tg-t">${esc(t.titel.split(/, (?=Strich|H |keine|Spaltbarkeit|Kristalle)/).join(" · "))}</span></div>`;
+}
+function listeHTML(res, gruppieren) {
+  if (!gruppieren) return res.map(rowHTML).join("");
+  const n = {}; res.forEach(r => n[r.tab] = (n[r.tab] || 0) + 1);
+  let akt = null, out = "";
+  for (const r of res) {
+    if (r.tab !== akt) { akt = r.tab; out += gruppeHTML(r.tab, n[r.tab]); }
+    out += rowHTML(r);
+  }
+  return out;
+}
+
 function rowHTML(r) {
   const l = (r.hmin - 1) / 9 * 100, w = Math.max((r.hmax - r.hmin) / 9 * 100, 0);
   const open = st.open.has(r.i);
@@ -545,8 +625,8 @@ function rowHTML(r) {
     <div class="fo">${esc(r.formel)}</div>
     <div class="cell h"><span class="lbl">H</span><span class="num">${esc(r.H)}<span class="hbar" aria-hidden="true"><i style="left:${l}%;width:${w}%"></i></span></span></div>
     <div class="cell d"><span class="lbl">D</span><span class="num">${esc(r.D)}</span></div>
-    <div class="cell"><span class="lbl">Farbe</span><span>${esc(r.farbe)}</span></div>
-    <div class="cell"><span class="lbl">Strich</span><span>${esc(r.strich)}</span></div>
+    <div class="cell"><span class="lbl">Farbe</span><span>${punkte(r.fb.f, r.glanzgr === "A")}${esc(r.farbe)}</span></div>
+    <div class="cell"><span class="lbl">Strich</span><span>${strichProbe(r.fb.sf)}${esc(r.strich)}</span></div>
     <div class="cell"><span class="lbl">Glanz</span><span>${esc(r.glanz)}</span></div>
     <div class="cell"><span class="lbl">Spaltb.</span><span>${esc(r.spalt)}</span></div>
     <div class="tab" title="Seite ${r.seite}">${esc(r.tab.replace(" (Forts.)", ""))}<span class="syn">S. ${r.seite}</span></div>
@@ -575,7 +655,9 @@ function update() {
     <div><button type="button" data-sort="d" data-active="${st.sort === "d"}">D</button></div>
     <div>Farbe</div><div>Strich</div><div>Glanz</div><div>Spaltb./Bruch</div>
     <div><button type="button" data-sort="orig" data-active="${st.sort === "orig"}">Tab.</button></div></div>`;
-  $("list").innerHTML = head + (res.length ? res.map(rowHTML).join("") :
+  const gr = st.sort === "orig";
+  $("list").classList.toggle("gr", gr);
+  $("list").innerHTML = head + (res.length ? listeHTML(res, gr) :
     `<div class="empty">Kein Mineral passt zu allen gewählten Merkmalen. Lockere den Härtebereich oder entferne einen Filter.</div>`);
   $("sort").value = st.sort;
 }
@@ -708,7 +790,8 @@ const HORDER = { A1: ["≤ 4", "≥ 4"], A2: ["≤ 4", "≥ 4"], B1: ["< 3", "3�
 const SW = Object.fromEntries(STRICH.map(s => [s.k, s.sw]));
 SW.B2 = "linear-gradient(90deg,#d9b13b,#a8322a,#6b4423,#222)";
 const MOHS = ["Talk", "Gips", "Calcit", "Fluorit", "Apatit", "Orthoklas", "Quarz", "Topas", "Korund", "Diamant"];
-const ks = { ans: {} };   // ans[k] = Wert oder "?" für „nicht sicher“; Feinbestimmung siehe FB
+const ks = { ans: {}, zeig: null };   // zeig: Kandidatenliste auf dem Handy offen (null = automatisch)
+const ks_ = ks;   // ans[k] = Wert oder "?" für „nicht sicher“; Feinbestimmung siehe FB
 
 const tabTitle = Object.fromEntries(DATA.tables.map(t => [t.tab, t]));
 const matches = (leaf, ans) => Object.entries(ans).every(([k, v]) => v === "?" || leaf[k] === undefined || leaf[k] === v);
@@ -725,6 +808,7 @@ function currentStep(leaves) {
 
 function answer(k, v) {
   ks.ans[k] = v;
+  ks.zeig = null;
   FB.reset();
   renderKey();
   if (window.matchMedia("(max-width: 900px)").matches) $("kq").scrollIntoView({ block: "nearest" });
@@ -732,7 +816,7 @@ function answer(k, v) {
 function undoFrom(k) {
   const idx = STEPS.findIndex(s => s.k === k);
   STEPS.slice(idx).forEach(s => delete ks.ans[s.k]);
-  FB.reset(); renderKey();
+  ks.zeig = null; FB.reset(); renderKey();
 }
 
 function renderKey() {
@@ -749,7 +833,7 @@ function renderKey() {
     return `<button type="button" class="crumb" data-undo="${s.k}" title="Antwort ändern"><small>${s.short}</small>${esc(lab)}<span class="x" aria-hidden="true">×</span></button>`;
   });
   if (fein) crumbs.push(...FB.crumbs(basis));
-  $("kpath").innerHTML = crumbs.length ? crumbs.join('<span class="sep" aria-hidden="true">›</span>') : `<span class="hint">Beantworte die Fragen der Reihe nach. Jede Antwort grenzt die Kandidaten rechts ein.</span>`;
+  $("kpath").innerHTML = crumbs.length ? crumbs.join('<span class="sep" aria-hidden="true">›</span>') : `<span class="hint">Beantworte die Fragen der Reihe nach. Jede Antwort grenzt die Kandidaten ein.</span>`;
 
   // Frage oder Abschluss
   if (cur) {
@@ -800,12 +884,20 @@ function renderKey() {
   renderList();
 
   FB.nebenbei(basis, C, fein);
+  // Handy: Liste erst auf Wunsch zeigen, in der Feinbestimmung automatisch
+  const zeig = ks.zeig ?? fein;
+  document.querySelector("#view-schluessel .key").classList.toggle("zu", !zeig);
+  $("kpille").dataset.zeig = zeig;
+  $("kpille").innerHTML = zeig ? `<span aria-hidden="true">↑</span> Zur Frage`
+    : `<b>${C.length}</b> ${C.length === 1 ? "Kandidat" : "Kandidaten"} ansehen <span aria-hidden="true">↓</span>`;
   function renderList() {
     const res = C;
     const tabs = new Set(res.map(r => r.tab.replace(" (Forts.)", "")));
     $("kcount").innerHTML = `<b>${res.length}</b> ${res.length === 1 ? "Eintrag" : "Einträge"} in <b>${tabs.size}</b> ${tabs.size === 1 ? "Tabelle" : "Tabellen"}`;
     const head = `<div class="head cols" aria-hidden="true"><div></div><div>Name</div><div class="hfo">Formel</div><div>H</div><div>D</div><div>Farbe</div><div>Strich</div><div>Glanz</div><div>Spaltb./Bruch</div><div>Tab.</div></div>`;
-    $("klist").innerHTML = head + (res.length ? res.map(rowHTML).join("") :
+    const gr = tabs.size > 1;
+    $("klist").classList.toggle("gr", gr);
+    $("klist").innerHTML = head + (res.length ? listeHTML(gr ? [...res].sort((a, b) => a.i - b.i) : res, gr) :
       `<div class="empty">Kein Eintrag passt zu allen Antworten. Nimm oben im Weg eine Antwort zurück.</div>`);
   }
 }
@@ -818,7 +910,12 @@ $("kq").addEventListener("click", e => {
   }
   const o = e.target.closest(".opt"); if (o) { answer(o.dataset.k, o.dataset.v); return; }
   const a = e.target.closest("[data-alt]"); if (a) { const { k, v } = JSON.parse(a.dataset.alt); const idx = STEPS.findIndex(s => s.k === k); STEPS.slice(idx + 1).forEach(s => delete ks.ans[s.k]); ks.ans[k] = v; FB.reset(); renderKey(); return; }
-  if (e.target.closest("[data-restart]")) { ks.ans = {}; FB.reset(); renderKey(); }
+  if (e.target.closest("[data-restart]")) { ks.ans = {}; ks.zeig = null; FB.reset(); renderKey(); }
+});
+$("kpille").addEventListener("click", () => {
+  if ($("kpille").dataset.zeig === "true") { $("kq").scrollIntoView({ block: "start", behavior: "smooth" }); return; }
+  ks.zeig = true; renderKey();
+  $("kres").scrollIntoView({ block: "start", behavior: "smooth" });
 });
 $("kpath").addEventListener("click", e => {
   const f = e.target.closest("[data-fb-undo]"); if (f) { FB.zurueck(+f.dataset.fbUndo); renderKey(); return; }
