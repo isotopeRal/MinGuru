@@ -158,11 +158,13 @@ th { font-size: var(--s-1); text-transform: uppercase; letter-spacing: .06em; co
 .views button { font: inherit; font-weight: 600; color: var(--muted); background: none; border: none; border-bottom: 2px solid transparent; padding: 8px 4px; margin-right: 18px; margin-bottom: -1px; cursor: pointer; }
 .views button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
 .views button:hover { color: var(--accent); }
+.t-kurz { display: none; }
+@media (max-width: 600px) { .t-lang { display: none; } .t-kurz { display: inline; } }
 
 /* Geführter Schlüssel */
 .key { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 20px; align-items: start; }
 @media (max-width: 900px) { .key { grid-template-columns: minmax(0, 1fr); } }
-.key-side { display: grid; gap: 14px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
+.key-side { display: grid; gap: 10px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
 @media (max-width: 900px) { .key-side { position: static; } }
 .path { display: grid; gap: 6px; min-height: 28px; align-content: center; }
 .path .pz { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
@@ -364,6 +366,77 @@ table.vgl { font-size: 13.5px; background: var(--panel); }
 .fo-in { font-size: 13px; }
 .fo sub, .fo-in sub, .vgl sub { font-size: .72em; line-height: 0; vertical-align: -.28em; }
 .fo sup, .fo-in sup, .vgl sup { font-size: .72em; line-height: 0; vertical-align: .5em; }
+
+/* ---------- Bestimmungsspalte: gleiche Kopfzeile wie die Liste ---------- */
+.key-side > .res-bar { margin-bottom: 0; }
+.vgl-box[hidden], .kpille[hidden] { display: none; }
+.qbox { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 14px; }
+.qbox > .qcard { background: none; border: 0; border-radius: 0; padding: 0; }
+.qbox > .path:empty { display: none; }
+.qbox > .path { padding-bottom: 12px; border-bottom: 1px dashed var(--line); min-height: 0; }
+
+/* ---------- Detailansicht: Daten neben dem Modell, Symbolleiste ---------- */
+.detail { display: block; }
+.detail .km-info { gap: 18px; }
+.detail .d-dl { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px 24px; padding-bottom: 16px; border-bottom: 1px dashed var(--line); }
+.km-steuer { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 0; margin-top: 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); overflow: hidden; }
+.km-knopf { flex: 1 1 0; min-width: 0; font: inherit; font-size: 11.5px; color: var(--muted); background: none; border: 0; padding: 6px 2px 5px; min-height: 44px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
+.km-knopf svg { width: 17px; height: 17px; }
+.km-knopf + .km-knopf { border-left: 1px solid var(--line); }
+.km-knopf:hover:not(:disabled) { color: var(--accent); background: var(--accent-soft); }
+.km-knopf[aria-pressed="true"] { color: var(--panel); background: var(--accent); }
+.km-knopf:disabled { opacity: .35; cursor: default; }
+.km-trenn { width: 4px; background: var(--line); flex: none; }
+
+/* ---------- Nachschlagen ---------- */
+.wissen { display: grid; gap: 20px; }
+.w-block { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0; }
+.w-block h2 { margin: 0 0 4px; }
+.w-block > .hint { margin: 0 0 14px; }
+.wissen .extra { margin-top: 0; }
+.mohs-reihe { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
+.mohs-k { display: grid; justify-items: center; text-align: center; gap: 2px; padding: 8px 4px; border-radius: 8px; background: var(--bg); }
+.mohs-k b { font-size: 20px; font-family: var(--f-display); color: var(--accent); }
+.mohs-k svg { width: 58px; height: 58px; }
+.mohs-k .mn { font-weight: 600; font-size: 13.5px; }
+.mohs-k .mt { font-size: 11.5px; color: var(--muted); line-height: 1.3; }
+.mohs-werkzeug { position: relative; height: 46px; margin-top: 8px; border-top: 2px solid var(--line); }
+.mohs-werkzeug span { position: absolute; top: 0; transform: translateX(-50%); font-size: 12px; color: var(--muted); white-space: nowrap; padding-top: 12px; }
+.mohs-werkzeug span i { position: absolute; left: 50%; top: -6px; width: 2px; height: 14px; background: var(--hit); border-radius: 1px; }
+.mohs-werkzeug span b { color: var(--ink); font-weight: 600; }
+.w-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.w-raster.sil { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.w-karte { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px; border-radius: 8px; background: var(--bg); }
+.w-karte b { display: block; font-size: 14.5px; }
+.w-karte .w-n, .w-karte .w-d, .w-karte .w-bsp { display: block; font-size: 12.5px; color: var(--muted); }
+.w-karte .w-bsp { color: var(--ink); margin-top: 2px; }
+.tafel { width: 64px; height: 44px; border-radius: 4px; background: #fbfaf6; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.08); display: grid; place-items: center; }
+.tafel i { width: 44px; height: 12px; border-radius: 8px 3px 8px 3px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); transform: rotate(-8deg); }
+.kugel { width: 46px; height: 46px; border-radius: 50%; box-shadow: inset 0 -3px 6px rgba(0,0,0,.25), 0 1px 2px rgba(0,0,0,.15); }
+.kugel.mt { background: radial-gradient(circle at 34% 28%, #fff 0 7%, #e6e6e6 13%, #8b8d90 42%, #2e3033 72%, #9a9c9f 100%); }
+.kugel.d { background: radial-gradient(circle at 32% 27%, #fff 0 6%, transparent 8%), radial-gradient(circle at 66% 68%, rgba(255,255,255,.95) 0 3%, transparent 5%), radial-gradient(circle at 70% 30%, rgba(255,255,255,.8) 0 2%, transparent 4%), radial-gradient(circle at 42% 40%, #f4f8ff, #a9c0de 55%, #5b7193); }
+.kugel.gl { background: radial-gradient(circle at 34% 30%, #fff 0 9%, rgba(255,255,255,0) 14%), radial-gradient(circle at 50% 55%, #d7eaec, #93b6bb 68%, #6a8d92); }
+.kugel.f { background: radial-gradient(ellipse at 40% 32%, rgba(255,255,255,.6) 0, rgba(255,255,255,0) 38%), radial-gradient(circle at 50% 55%, #e2cb8c, #ac8f4b); }
+.kugel.p { background: radial-gradient(circle at 36% 30%, rgba(255,255,255,.95), rgba(255,255,255,0) 42%), conic-gradient(from 40deg, #f2e6f6, #dff1ee, #f6eed6, #e2e9f8, #f2e6f6); }
+.kugel.s { background: repeating-linear-gradient(100deg, rgba(255,255,255,.6) 0 1.5px, transparent 1.5px 4.5px), radial-gradient(circle at 40% 35%, #f3ecdd, #b9a888); }
+.kugel.m { background: radial-gradient(circle at 45% 42%, #b68a62, #87613f); box-shadow: inset 0 -2px 4px rgba(0,0,0,.2); }
+.w-karte.sil { grid-template-columns: 120px minmax(0, 1fr); }
+.w-formel { white-space: nowrap; color: var(--ink); }
+.w-formel sub { font-size: .72em; line-height: 0; vertical-align: -.28em; }
+.w-formel sup { font-size: .72em; line-height: 0; vertical-align: .5em; }
+.w-schema svg { width: 120px; height: auto; display: block; }
+@media (max-width: 700px) {
+  .mohs-reihe { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .mohs-k svg { width: 44px; height: 44px; }
+  .mohs-k .mt { display: none; }
+  .mohs-k .mn { font-size: 11.5px; overflow-wrap: anywhere; hyphens: auto; }
+  .mohs-werkzeug { height: auto; border-top: 0; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .mohs-werkzeug span { position: static; transform: none; padding: 4px 10px; background: var(--bg); border-radius: 999px; }
+  .mohs-werkzeug span i { display: none; }
+  .w-karte.sil { grid-template-columns: 96px minmax(0, 1fr); }
+  .w-schema svg { width: 96px; }
+}
 </style>
 
 <div class="wrap" lang="de">
@@ -380,15 +453,24 @@ table.vgl { font-size: 13.5px; background: var(--panel); }
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="maser" patternUnits="userSpaceOnUse" width="256" height="256"><image id="maser-bild" width="256" height="256"/></pattern></defs></svg>
 
   <nav class="views" role="tablist" aria-label="Ansicht">
-    <button type="button" role="tab" id="tab-schluessel" aria-controls="view-schluessel">Geführt bestimmen</button>
-    <button type="button" role="tab" id="tab-tabelle" aria-controls="view-tabelle">Alle Tabellen</button>
+    <button type="button" role="tab" id="tab-schluessel" aria-controls="view-schluessel"><span class="t-lang">Geführt bestimmen</span><span class="t-kurz">Bestimmen</span></button>
+    <button type="button" role="tab" id="tab-tabelle" aria-controls="view-tabelle"><span class="t-lang">Alle Tabellen</span><span class="t-kurz">Tabellen</span></button>
+    <button type="button" role="tab" id="tab-wissen" aria-controls="view-wissen">Nachschlagen</button>
   </nav>
 
   <section id="view-schluessel" role="tabpanel" aria-labelledby="tab-schluessel">
     <div class="key">
       <div class="key-side">
-        <div class="path" id="kpath"></div>
-        <div class="qcard" id="kq"></div>
+        <div class="res-bar">
+          <div>
+            <p class="ktitle">Geführte Bestimmung</p>
+            <div class="count" id="kstand"></div>
+          </div>
+        </div>
+        <div class="qbox">
+          <div class="path" id="kpath"></div>
+          <div class="qcard" id="kq"></div>
+        </div>
         <details class="kkarte" id="kkarte" open>
           <summary><span>Bestimmungsschlüssel</span><span class="kk-stand" id="kkstand"></span><span class="chev" aria-hidden="true">▾</span></summary>
           <div id="kkbild"></div>
@@ -407,6 +489,43 @@ table.vgl { font-size: 13.5px; background: var(--panel); }
       </div>
     </div>
     <button type="button" class="kpille" id="kpille"></button>
+  </section>
+
+  <section id="view-wissen" role="tabpanel" aria-labelledby="tab-wissen" hidden>
+    <div class="wissen">
+      <section class="w-block w-mohs"><h2>Härteskala nach Mohs</h2><p class="hint">Jedes Mineral ritzt die mit niedrigerer Zahl. Darunter die Hilfsmittel aus der Ritzprobe.</p><div id="wmohs"></div></section>
+      <section class="w-block"><h2>Strichfarben</h2><p class="hint">Der Strich auf der unglasierten Porzellantafel – die fünf Gruppen des Bestimmungsschlüssels.</p><div id="wstrich" class="w-raster"></div></section>
+      <section class="w-block"><h2>Glanzarten</h2><p class="hint">An einer frischen Fläche im Licht prüfen. Die Zahl nennt die Einträge mit dieser Glanzart.</p><div id="wglanz" class="w-raster"></div></section>
+      <section class="w-block"><h2>Silikatklassen</h2><p class="hint">Wie die SiO₄-Tetraeder verknüpft sind, mit Beispielen aus den Tabellen.</p><div id="wsil" class="w-raster sil"></div></section>
+      <div class="extra">
+    <section>
+      <h2>Farbvarietäten von Edelsteinqualität</h2>
+      <div class="tw"><table id="gems"><thead><tr><th>Mineral</th><th>Farbe</th><th>Edelstein</th></tr></thead><tbody></tbody></table></div>
+      <h2 style="margin-top:16px">Lichteffekte</h2>
+      <div class="tw"><table id="fx"><tbody></tbody></table></div>
+    </section>
+    <section>
+      <h2>Abkürzungen</h2>
+      <dl class="abk">
+        <dt>Dgl</dt><dd>Diamantglanz (z. B. helle Zinkblende)</dd>
+        <dt>Glgl</dt><dd>Glasglanz (z. B. Quarz auf gewachsenen Flächen)</dd>
+        <dt>Fgl</dt><dd>Fettglanz (z. B. Quarz auf Bruchflächen)</dd>
+        <dt>Hgl</dt><dd>Harzglanz (z. B. Schwefel)</dd>
+        <dt>Mgl</dt><dd>Metallglanz (z. B. Pyrit)</dd>
+        <dt>Pmgl</dt><dd>Perlmuttglanz (z. B. Gips auf Spaltflächen)</dd>
+        <dt>Sgl</dt><dd>Seidenglanz (feinfaserige Aggregate)</dd>
+        <dt>Sp.</dt><dd>Spaltbarkeit, Spaltfläche</dd>
+        <dt>Agg.</dt><dd>Aggregat(e)</dd>
+        <dt>angel.</dt><dd>angelaufen</dd>
+        <dt>x / xx</dt><dd>idiomorpher Einkristall / idiomorphe Kristalle</dd>
+        <dt>ps.</dt><dd>pseudo</dd>
+        <dt>vollk.</dt><dd>vollkommen</dd>
+        <dt>∢</dt><dd>Winkel zwischen den Spaltflächen</dd>
+      </dl>
+      <p class="hint" style="margin-top:12px">Gelbe Hinweise in der Detailansicht markieren Stellen, an denen das Original einen Druckfehler enthält oder nur Wiederholungszeichen setzt.</p>
+    </section>
+  </div>
+    </div>
   </section>
 
   <section id="view-tabelle" role="tabpanel" aria-labelledby="tab-tabelle" hidden>
@@ -495,34 +614,6 @@ table.vgl { font-size: 13.5px; background: var(--panel); }
   </div>
   </section>
 
-      <div class="extra">
-    <section>
-      <h2>Farbvarietäten von Edelsteinqualität</h2>
-      <div class="tw"><table id="gems"><thead><tr><th>Mineral</th><th>Farbe</th><th>Edelstein</th></tr></thead><tbody></tbody></table></div>
-      <h2 style="margin-top:16px">Lichteffekte</h2>
-      <div class="tw"><table id="fx"><tbody></tbody></table></div>
-    </section>
-    <section>
-      <h2>Abkürzungen</h2>
-      <dl class="abk">
-        <dt>Dgl</dt><dd>Diamantglanz (z. B. helle Zinkblende)</dd>
-        <dt>Glgl</dt><dd>Glasglanz (z. B. Quarz auf gewachsenen Flächen)</dd>
-        <dt>Fgl</dt><dd>Fettglanz (z. B. Quarz auf Bruchflächen)</dd>
-        <dt>Hgl</dt><dd>Harzglanz (z. B. Schwefel)</dd>
-        <dt>Mgl</dt><dd>Metallglanz (z. B. Pyrit)</dd>
-        <dt>Pmgl</dt><dd>Perlmuttglanz (z. B. Gips auf Spaltflächen)</dd>
-        <dt>Sgl</dt><dd>Seidenglanz (feinfaserige Aggregate)</dd>
-        <dt>Sp.</dt><dd>Spaltbarkeit, Spaltfläche</dd>
-        <dt>Agg.</dt><dd>Aggregat(e)</dd>
-        <dt>angel.</dt><dd>angelaufen</dd>
-        <dt>x / xx</dt><dd>idiomorpher Einkristall / idiomorphe Kristalle</dd>
-        <dt>ps.</dt><dd>pseudo</dd>
-        <dt>vollk.</dt><dd>vollkommen</dd>
-        <dt>∢</dt><dd>Winkel zwischen den Spaltflächen</dd>
-      </dl>
-      <p class="hint" style="margin-top:12px">Gelbe Hinweise in der Detailansicht markieren Stellen, an denen das Original einen Druckfehler enthält oder nur Wiederholungszeichen setzt.</p>
-    </section>
-  </div>
   <footer class="fuss">
     <p><b>Grundlage:</b> Mineralbestimmungstabellen nach äußeren Kennzeichen von Tennyson (1981), überarbeitet von Susanne Herting-Agthe und Christian Agthe (TU Berlin, 1998), Tabellen A 1.1 a bis B 3.3. Mineralien, die das Original in mehreren Tabellen führt, erscheinen auch hier mehrfach. Die Kristallmodelle zeigen berechnete Idealformen.</p>
   </footer>
@@ -678,7 +769,7 @@ function rowHTML(r) {
     <div class="cell"><span class="lbl">Glanz</span><span>${esc(r.glanz)}</span></div>
     <div class="cell"><span class="lbl">Spaltb.</span><span>${esc(r.spalt)}</span></div>
     <div class="tab" title="Seite ${r.seite}">${esc(r.tab.replace(" (Forts.)", ""))}<span class="syn">S. ${r.seite}</span></div>
-    ${open ? `<div class="detail">${KM.html(r)}<dl class="d-dl">
+    ${open ? `<div class="detail">${KM.html(r, `<dl class="d-dl">
       <div><dt>Kristallsystem, -klasse</dt><dd>${esc(r.system)}</dd></div>
       <div><dt>Ausbildung, Kristallform</dt><dd>${esc(r.ausb)}</dd></div>
       <div><dt>Bemerkungen</dt><dd>${esc(r.bem)}</dd></div>
@@ -686,7 +777,7 @@ function rowHTML(r) {
       <div><dt>Weitere Informationen</dt><dd><a href="${esc(r.mindat)}" target="_blank" rel="noopener">${esc(r.mindat_en)} auf mindat.org</a></dd></div>
       ${auch ? `<div><dt>Auch aufgeführt in</dt><dd>${auch}</dd></div>` : ""}
       ${r.anm ? `<div class="anm">Hinweis zur Transkription: ${esc(r.anm)}</div>` : ""}
-    </dl></div>` : ""}
+    </dl>`)}</div>` : ""}
   </div>`;
 }
 
@@ -959,9 +1050,11 @@ function renderKey() {
   const fbc = fein ? FB.crumbs(basis) : [];
   $("kpath").innerHTML = crumbs.length
     ? `<div class="pz"><span class="pz-l">Schlüssel</span>${crumbs.join(sep)}</div>${fbc.length ? `<div class="pz fein"><span class="pz-l">Feinbestimmung</span>${fbc.join(sep)}</div>` : ""}`
-    : `<span class="hint">Beantworte die Fragen der Reihe nach. Jede Antwort grenzt die Kandidaten ein.</span>`;
+    : "";
   // Schlüsselkarte und Fortschritt
   $("kkbild").innerHTML = KK.svg(leaves, cur ? cur.s.k : null);
+  $("kstand").textContent = cur ? `Frage ${STEPS.filter(s => s.k in ks.ans).length + 1} von ${fragenZahl(leaves)}`
+    : fein ? `Feinbestimmung · ${leaves.length === 1 ? `Tabelle ${leaves[0].tabs[0].replace(" (Forts.)", "")}` : `${leaves.length} Tabellen`}` : "";
   $("kkstand").textContent = cur ? `Frage ${STEPS.filter(s => s.k in ks.ans).length + 1} von ${fragenZahl(leaves)}` : leaves.length === 1 ? `Tabelle ${leaves[0].tabs[0].replace(" (Forts.)", "")}` : `${leaves.length} Tabellen`;
 
   // Frage oder Abschluss
@@ -974,7 +1067,7 @@ function renderKey() {
       return `<button type="button" class="opt${sw ? "" : " nosw"}" data-k="${cur.s.k}" data-v="${esc(v)}">
         ${sw ? `<span class="sw" style="background:${sw}"></span>` : ""}<span class="ot">${esc(t)}</span><span class="oc">${cnt}</span>${d ? `<span class="od">${esc(d)}</span>` : ""}</button>`;
     }).join("");
-    $("kq").innerHTML = `<div class="qnum">Frage ${n} von ${fragenZahl(leaves)}</div><h2>${cur.s.t}</h2><p class="qhelp">${cur.s.help}</p>
+    $("kq").innerHTML = `<div class="qnum">Frage ${n} · ${cur.s.short}</div><h2>${cur.s.t}</h2><p class="qhelp">${cur.s.help}</p>
       ${cur.s.mohs ? `<div class="mohsref" aria-label="Mohssche Härteskala">${MOHS.map((m, i) => `<span><b>${i + 1}</b>${m}</span>`).join("")}</div>` : ""}
       <div class="opts">${opts}
         <button type="button" class="opt nosw unsure" data-k="${cur.s.k}" data-v="?"><span class="ot">nicht sicher</span><span class="oc">${leafRows(leaves).length}</span><span class="od">beide Wege offen lassen</span></button>
@@ -1056,7 +1149,40 @@ $("kpath").addEventListener("click", e => {
   const c = e.target.closest("[data-undo]"); if (c) undoFrom(c.dataset.undo);
 });
 
-function rerender() { update(); renderKey(); }
+function rerender() { update(); renderKey(); if (!$("view-wissen").hidden) renderWissen(); }
+
+/* ---------- Nachschlagen: Mohs-Skala, Strich, Glanz, Silikatklassen ---------- */
+const MOHS_W = [["Talk", "fettig, mit dem Fingernagel schabbar"], ["Gips", "Fingernagel ritzt"], ["Calcit", "Kupfermünze ritzt"], ["Fluorit", "Messer ritzt leicht"],
+  ["Apatit", "Messer ritzt noch"], ["Orthoklas", "ritzt Glas schwach"], ["Quarz", "ritzt Glas leicht"], ["Topas", "ritzt Quarz"], ["Korund", "ritzt Topas"], ["Diamant", "härtestes Mineral"]];
+const WERKZEUG = [["Fingernagel", 2.5], ["Kupfermünze", 3.5], ["Taschenmesser, Glas", 5.5], ["Stahlfeile", 6.5]];
+const GLANZ_W = [
+  ["mt", "Metallglanz", "spiegelt wie poliertes Metall, undurchsichtig", "Pyrit, Bleiglanz"],
+  ["d", "Diamantglanz", "sehr lebhaft, funkelnd, hohe Lichtbrechung", "Zinkblende, Cerussit"],
+  ["gl", "Glasglanz", "wie Fensterglas, häufigste Glanzart", "Quarz, Calcit"],
+  ["f", "Fett- und Harzglanz", "wie mit Öl bestrichen oder wie Harz", "Schwefel, Nephelin"],
+  ["p", "Perlmuttglanz", "schimmert, meist auf Spaltflächen", "Gips, Muskovit"],
+  ["s", "Seidenglanz", "faserig schimmernd", "Fasergips, Chrysotil"],
+  ["m", "matt", "glanzlos, erdig", "Kaolinit, Limonit"]];
+function renderWissen() {
+  const stil = KM.stilAkt(), zuerst = n => rows.find(r => r.name === n);
+  $("wmohs").innerHTML = `<div class="mohs-reihe">${MOHS_W.map(([n, t], i) => {
+      const r = zuerst(n);
+      return `<div class="mohs-k"><b>${i + 1}</b>${r ? KM.thumb(r) : ""}<span class="mn">${n}</span><span class="mt">${t}</span></div>`;
+    }).join("")}</div>
+    <div class="mohs-werkzeug" aria-label="Hilfsmittel der Ritzprobe">${WERKZEUG.map(([n, h]) => `<span style="left:${(h - 0.5) * 10}%"><i></i>${n} <b>${String(h).replace(".5", "½")}</b></span>`).join("")}</div>`;
+  $("wstrich").innerHTML = STRICH.map(g => {
+    const rs = rows.filter(r => r.strichgr === g.k), bsp = [...new Set(rs.map(r => r.name))].slice(0, 4).join(", ");
+    return `<div class="w-karte"><div class="tafel"><i style="background:${g.sw}"></i></div><div><b>${esc(g.t)}</b><span class="w-n">${rs.length} Einträge · ${g.k[0] === "A" ? "metallisch" : "nichtmetallisch"}</span><span class="w-bsp">z. B. ${esc(bsp)}</span></div></div>`;
+  }).join("");
+  $("wglanz").innerHTML = GLANZ_W.map(([k, t, d, b]) => {
+    const n = rows.filter(r => (r.fb.g || []).includes(k)).length;
+    return `<div class="w-karte"><span class="kugel ${k}" aria-hidden="true"></span><div><b>${t}</b><span class="w-d">${d}</span><span class="w-bsp">z. B. ${b} · ${n} Einträge</span></div></div>`;
+  }).join("");
+  $("wsil").innerHTML = KM.SIL_REIHE.map(k => {
+    const S = KM.SILIKAT[k], bsp = (KM.SIL_ZU[k] || []).slice(0, 5).join(", ");
+    return `<div class="w-karte sil"><div class="w-schema">${KM.svgSilikat(k, stil)}</div><div><b>${S.name}</b><span class="w-d">${S.fach} · <span class="w-formel">${formelHTML(S.einheit)}</span></span><span class="w-bsp">z. B. ${esc(bsp)}</span></div></div>`;
+  }).join("");
+}
 
 /* =====================================================================
    Kristallmodelle und Silikatstrukturen
@@ -1737,7 +1863,7 @@ function caption(r) {
 }
 
 /* Detailblock für eine aufgeklappte Zeile */
-function html(r) {
+function html(r, daten = "") {
   const P = poly(r), sil = SIL[r.name];
   if (!zustand.has(r.i)) zustand.set(r.i, { R: START, dreh: false, silTyp: sil || null });
   const Z = zustand.get(r.i);
@@ -1746,16 +1872,18 @@ function html(r) {
     <div class="km-links">
       <div class="buehne"><svg class="km-gross" viewBox="0 0 400 400" role="img" aria-label="Kristallmodell ${esc(r.name)}${P ? ", drehbar" : ""}" tabindex="0"></svg>
         ${P ? `<span class="tipp">Ziehen zum Drehen</span>` : ""}</div>
-      ${P ? `<div class="km-steuer">
-        <button type="button" class="chip" data-km-sym="achsen">Drehachsen</button>
-        <button type="button" class="chip" data-km-sym="spiegel"${P.sym.spiegel.length ? "" : " disabled"}>Spiegelebenen</button>
-        <button type="button" class="chip" data-km-sym="zentrum"${P.sym.inv ? "" : " disabled"}>Symmetriezentrum</button>
-        <button type="button" class="chip" data-km-dreh>Langsam drehen</button>
-        <button type="button" class="chip" data-km-reset>Ausgangsansicht</button></div>
+      ${P ? `<div class="km-steuer" role="toolbar" aria-label="Kristallmodell">
+        <button type="button" class="km-knopf" data-km-sym="achsen" title="Drehachsen zeigen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v13" stroke="currentColor" stroke-width="1.6"/><path d="M8 1 10 3.5 8 6 6 3.5zM8 10l2 2.5L8 15l-2-2.5z" fill="currentColor"/></svg><span>Achsen</span></button>
+        <button type="button" class="km-knopf" data-km-sym="spiegel" title="Spiegelebenen zeigen"${P.sym.spiegel.length ? "" : " disabled"}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 12 5.5 4h9l-4 8z" fill="currentColor" fill-opacity=".35" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg><span>Ebenen</span></button>
+        <button type="button" class="km-knopf" data-km-sym="zentrum" title="Symmetriezentrum zeigen"${P.sym.inv ? "" : " disabled"}><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="1.8" fill="currentColor"/></svg><span>Zentrum</span></button>
+        <span class="km-trenn" aria-hidden="true"></span>
+        <button type="button" class="km-knopf" data-km-dreh title="Langsam drehen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12.8 1.6v3.6H9.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Drehen</span></button>
+        <button type="button" class="km-knopf" data-km-reset title="Ausgangsansicht"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 14 5.5v5L8 14 2 10.5v-5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M2 5.5 8 9l6-3.5M8 9v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Start</span></button></div>
       <div class="km-legende"></div>` : ""}
     </div>
     <div class="km-info">
-      <div><div class="km-h">Kristallmodell</div>
+      ${daten}
+      <div class="km-text"><div class="km-h">Kristallmodell</div>
         ${P ? `<p class="km-p"><b>Klasse ${schoen(P.pg)}</b> · Idealform: ${formen}</p>
           <p class="km-p">${symText(P.sym)}</p>
           <p class="km-klein">Aus Kristallklasse und typischer Tracht berechnet. In der Natur sind die Flächen meist ungleich groß entwickelt.</p>`
@@ -1861,7 +1989,7 @@ function start(neuZeichnen) {
     listenBeobachter.observe(l, { childList: true });
   });
 }
-return { thumb, caption, html, start, zeichneOffene, KR, SIL, poly, istDerb,
+return { thumb, caption, html, start, zeichneOffene, KR, SIL, poly, istDerb, svgSilikat, SILIKAT, SIL_REIHE, SIL_ZU,
   polyeder, svgPolyeder, svgDerb, START, stilAkt: () => { if (!farben) themenFarben(); return stil; } };
 })();
 
@@ -2047,17 +2175,19 @@ const FB = (() => {
 
 /* ---------- Ansichten ---------- */
 function setView(v) {
-  const key = v !== "tabelle";
-  $("view-schluessel").hidden = !key; $("view-tabelle").hidden = key;
-  $("tab-schluessel").setAttribute("aria-selected", key); $("tab-tabelle").setAttribute("aria-selected", !key);
-  try { localStorage.setItem("mb-view", key ? "schluessel" : "tabelle"); } catch (e) {}
-  update(); renderKey();
+  if (!["schluessel", "tabelle", "wissen"].includes(v)) v = "schluessel";
+  [["schluessel", "view-schluessel", "tab-schluessel"], ["tabelle", "view-tabelle", "tab-tabelle"], ["wissen", "view-wissen", "tab-wissen"]].forEach(([k, view, tab]) => {
+    $(view).hidden = k !== v; $(tab).setAttribute("aria-selected", k === v);
+  });
+  try { localStorage.setItem("mb-view", v); } catch (e) {}
+  if (v === "wissen") renderWissen(); else { update(); renderKey(); }
 }
 $("tab-schluessel").addEventListener("click", () => setView("schluessel"));
 $("tab-tabelle").addEventListener("click", () => setView("tabelle"));
+$("tab-wissen").addEventListener("click", () => setView("wissen"));
 
 if (window.matchMedia("(max-width: 900px)").matches) $("pult").open = false;
-let startView = location.hash === "#tabelle" ? "tabelle" : location.hash === "#schluessel" ? "schluessel" : null;
+let startView = { "#tabelle": "tabelle", "#schluessel": "schluessel", "#nachschlagen": "wissen" }[location.hash] || null;
 if (!startView) { try { startView = localStorage.getItem("mb-view"); } catch (e) {} }
 KM.start(rerender);
 setView(startView || "schluessel");
