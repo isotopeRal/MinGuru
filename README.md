@@ -14,7 +14,10 @@ Interaktive Mineralbestimmung nach äußeren Kennzeichen – im Browser, ohne In
 - **Kristallmodelle:** zu jedem Mineral ein aus Kristallklasse und typischer Tracht berechnetes Modell der Idealform – klein in der Liste, aufgeklappt groß und drehbar, mit einblendbaren Drehachsen, Spiegelebenen und Symmetriezentrum. Darstellung umschaltbar zwischen Holzmodell und Lehrbuchzeichnung.
 - **Silikatstrukturen:** bei Silikaten ein Schema der SiO₄-Tetraeder-Verknüpfung (Insel-, Gruppen-, Ring-, Ketten-, Band-, Schicht-, Gerüstsilikat) mit Vergleich aller sieben Klassen.
 - Jeder Mineralname verlinkt auf die passende Seite bei [mindat.org](https://www.mindat.org).
-- Funktioniert am Rechner und auf dem Handy, im hellen und dunklen Modus.
+- **Schlüsselkarte:** der ganze Bestimmungsschlüssel als Baum neben der Frage; der eigene Weg ist hervorgehoben, ein Klick auf ein Feld springt dorthin.
+- **Übersichtliche Liste:** Farbpunkte für Farbe und Strich, Zwischenüberschriften je Tabelle wie im Heft, Härtebalken mit Ritzmarken (Fingernagel, Kupfermünze, Messer); aufgeklappt stehen die Tabellendaten neben dem drehbaren Modell.
+- **Nachschlagen:** Mohs-Skala mit Fotos echter Stufen, Strichfarben, Glanzarten, Silikatklassen, Edelsteinvarietäten, Lichteffekte und Abkürzungen.
+- Funktioniert am Rechner und auf dem Handy (dort mit eingeklappter Kandidatenliste), im hellen und dunklen Modus.
 
 ## Grundlage
 
@@ -33,6 +36,7 @@ Die Tabellen wurden von Hand aus dem gescannten Original übertragen. Stellen mi
 | `quellen/mindat_ids.py` | Zuordnung der deutschen Namen zu mindat-Seiten |
 | `quellen/template.html` | Seitenvorlage (Gestaltung und Logik); die Formtabelle der Kristallmodelle (`KR`) und die Silikatzuordnung (`SIL_ZU`) stehen im Abschnitt „Kristallmodelle und Silikatstrukturen“ |
 | `quellen/merkmale.py` | Merkmalsgruppen für die Feinbestimmung (Farbe, Glanz, Form, Salzsäure), aus den Tabellenangaben abgeleitet und von Hand korrigiert (`KORREKTUR`); die Salzsäurereaktion steht nur bei Calcit, Dolomit und Aragonit in den Tabellen, sonst ist sie nach Lehrbuchwissen ergänzt, Cerussit bleibt ohne Angabe |
+| `quellen/bilder/mohs/` | Fotos der zehn Mohs-Minerale (Rob Lavinsky, iRocks.com, CC BY-SA 3.0, Wikimedia Commons; Dateinamen in `quellen.json`), werden beim Bauen eingebettet |
 | `quellen/parse.py`, `quellen/build.py` | Skripte zum Neubau |
 
 ## App neu bauen
