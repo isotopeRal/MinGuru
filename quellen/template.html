@@ -110,8 +110,9 @@ input[type="search"], input[type="number"], select { font: inherit; color: var(-
 .fo { font-family: var(--f-mono); font-size: 13px; }
 .fo-in { display: none; font-family: var(--f-mono); font-weight: 400; font-size: 12.5px; margin-top: 3px; overflow-wrap: anywhere; }
 .num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; font-size: 13px; }
-.hbar { display: block; position: relative; height: 4px; background: var(--line); border-radius: 2px; margin-top: 4px; width: 80px; }
-.hbar i { position: absolute; top: 0; bottom: 0; background: var(--hit); border-radius: 2px; min-width: 4px; }
+.hbar { display: block; position: relative; height: 6px; background: var(--line); border-radius: 3px; margin-top: 5px; width: 84px; }
+.hbar i { position: absolute; top: 0; bottom: 0; background: var(--hit); border-radius: 3px; min-width: 6px; }
+.hbar b { position: absolute; top: -2px; bottom: -2px; width: 1.5px; margin-left: -.75px; background: var(--muted); opacity: .55; border-radius: 1px; }
 .tab { font-family: var(--f-mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
 .lbl { display: none; }
 .detail { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 24px; padding: 10px 0 4px; border-top: 1px dashed var(--line); margin-top: 6px; cursor: default; }
@@ -137,7 +138,7 @@ input[type="search"], input[type="number"], select { font: inherit; color: var(-
   .row .cell.d { grid-column: 2; grid-row: 3; justify-content: flex-end; }
   .lbl { display: inline; color: var(--muted); font-size: var(--s-1); text-transform: uppercase; letter-spacing: .05em; min-width: 52px; padding-top: 1px; }
   .cell.d .lbl { min-width: 0; }
-  .hbar { display: none; }
+  .hbar { display: inline-block; vertical-align: middle; margin: 0 0 0 10px; width: 96px; }
 }
 
 /* Anhang */
@@ -163,7 +164,10 @@ th { font-size: var(--s-1); text-transform: uppercase; letter-spacing: .06em; co
 @media (max-width: 900px) { .key { grid-template-columns: minmax(0, 1fr); } }
 .key-side { display: grid; gap: 14px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
 @media (max-width: 900px) { .key-side { position: static; } }
-.path { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-height: 28px; }
+.path { display: grid; gap: 6px; min-height: 28px; align-content: center; }
+.path .pz { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.path .pz-l { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; width: 100%; }
+.path .pz.fein { padding-top: 6px; border-top: 1px dashed var(--line); }
 .path .crumb { font: inherit; font-size: 13px; color: var(--ink); background: var(--accent-soft); border: 1px solid transparent; border-radius: 6px; padding: 3px 8px; cursor: pointer; display: inline-flex; gap: 6px; align-items: baseline; }
 .path .crumb small { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
 .path .crumb:hover { border-color: var(--accent); }
@@ -328,6 +332,38 @@ table.vgl { font-size: 13.5px; background: var(--panel); }
     box-shadow: 0 6px 18px rgba(0,0,0,.22), 0 1px 3px rgba(0,0,0,.2); }
   #view-schluessel { padding-bottom: 64px; }
 }
+
+/* ---------- Schlüsselkarte ---------- */
+.kkarte { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.kkarte > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 9px 14px; font-size: 13px; font-weight: 600; }
+.kkarte > summary::-webkit-details-marker { display: none; }
+.kk-stand { margin-left: auto; font-weight: 500; color: var(--accent); font-size: 12.5px; }
+.kkarte .chev { color: var(--muted); transition: transform .15s; }
+.kkarte[open] .chev { transform: rotate(180deg); }
+#kkbild { padding: 0 12px 12px; }
+.kk-svg { display: block; width: 100%; height: auto; font-family: var(--f-body); font-size: 9.2px; }
+.kk-kopf { font-size: 8px; text-transform: uppercase; letter-spacing: .06em; fill: var(--muted); font-weight: 600; }
+.kk-kopf.jetzt { fill: var(--accent); }
+.kk-k { cursor: pointer; }
+.kk-k rect:not(.kk-sw) { fill: var(--bg); stroke: none; transition: fill .15s; }
+.kk-k text { fill: var(--muted); }
+.kk-k.offen rect:not(.kk-sw) { fill: var(--accent-soft); }
+.kk-k.offen text { fill: var(--ink); }
+.kk-k.weg rect:not(.kk-sw) { fill: var(--accent); }
+.kk-k.weg text { fill: var(--panel); font-weight: 600; }
+.kk-k.aus { opacity: .55; }
+.kk-k:hover rect:not(.kk-sw) { stroke: var(--accent); stroke-width: 1; }
+.kk-sw { stroke: rgba(0,0,0,.25); stroke-width: .6; }
+.kk-tab { font-family: var(--f-body); font-weight: 600; }
+.kk-n { font-variant-numeric: tabular-nums; }
+@media (min-width: 901px) { .key-side { max-height: calc(100vh - 24px); overflow: auto; scrollbar-width: thin; } }
+
+/* ---------- Schrift: Zahlen und Formeln ---------- */
+.num { font-family: var(--f-body); font-variant-numeric: tabular-nums lining-nums; font-size: 13.5px; }
+.fo, .fo-in { font-family: var(--f-body); font-size: 13.5px; letter-spacing: .01em; }
+.fo-in { font-size: 13px; }
+.fo sub, .fo-in sub, .vgl sub { font-size: .72em; line-height: 0; vertical-align: -.28em; }
+.fo sup, .fo-in sup, .vgl sup { font-size: .72em; line-height: 0; vertical-align: .5em; }
 </style>
 
 <div class="wrap" lang="de">
@@ -353,6 +389,10 @@ table.vgl { font-size: 13.5px; background: var(--panel); }
       <div class="key-side">
         <div class="path" id="kpath"></div>
         <div class="qcard" id="kq"></div>
+        <details class="kkarte" id="kkarte" open>
+          <summary><span>Bestimmungsschlüssel</span><span class="kk-stand" id="kkstand"></span><span class="chev" aria-hidden="true">▾</span></summary>
+          <div id="kkbild"></div>
+        </details>
       </div>
       <div class="res" id="kres">
         <div class="res-bar">
@@ -586,6 +626,14 @@ function filtered() {
   return out.sort(cmp);
 }
 
+/* Formeln: Unicode-Tief- und Hochzahlen der Transkription als echte <sub>/<sup> */
+const TIEF = "₀₁₂₃₄₅₆₇₈₉", HOCH = "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻", HOCH_ = "0123456789+−";
+function formelHTML(f) {
+  return esc(f)
+    .replace(/[₀-₉]+/g, m => `<sub>${[...m].map(c => TIEF.indexOf(c)).join("")}</sub>`)
+    .replace(/[⁰¹²³⁴-⁹⁺⁻]+/g, m => `<sup>${[...m].map(c => HOCH_[HOCH.indexOf(c)]).join("")}</sup>`);
+}
+
 /* Farbpunkte vor Farbe und Strich (Gruppen aus quellen/merkmale.py) */
 const FARBTON = { W: "#f6f5ef", G: "#9aa0a3", Y: "#e2bd3a", R: "#c8463a", B: "#8a5a2e", N: "#3e8d57", L: "#4c66c6", S: "#25292b" };
 function punkte(codes, metall) {
@@ -621,9 +669,9 @@ function rowHTML(r) {
   const auch = r.auch.length ? r.auch.map(t => `<button type="button" class="jump" data-tab="${esc(t)}">Tab. ${esc(t)}</button>`).join("") : "";
   return `<div class="row cols" role="listitem" tabindex="0" data-i="${r.i}" aria-expanded="${open}">
     <div class="modell" title="Kristallmodell (Idealform)">${KM.thumb(r)}<span class="km-cap">${KM.caption(r)}</span></div>
-    <div class="nm"><a class="nm-link" href="${esc(r.mindat)}" target="_blank" rel="noopener" title="${esc(r.mindat_en)} auf mindat.org öffnen">${esc(r.name)}<span class="ext" aria-hidden="true">↗</span></a>${r.syn ? `<span class="syn">${esc(r.syn)}</span>` : ""}<span class="fo-in">${esc(r.formel)}</span></div>
-    <div class="fo">${esc(r.formel)}</div>
-    <div class="cell h"><span class="lbl">H</span><span class="num">${esc(r.H)}<span class="hbar" aria-hidden="true"><i style="left:${l}%;width:${w}%"></i></span></span></div>
+    <div class="nm"><a class="nm-link" href="${esc(r.mindat)}" target="_blank" rel="noopener" title="${esc(r.mindat_en)} auf mindat.org öffnen">${esc(r.name)}<span class="ext" aria-hidden="true">↗</span></a>${r.syn ? `<span class="syn">${esc(r.syn)}</span>` : ""}<span class="fo-in">${formelHTML(r.formel)}</span></div>
+    <div class="fo">${formelHTML(r.formel)}</div>
+    <div class="cell h"><span class="lbl">H</span><span class="num">${esc(r.H)}<span class="hbar" aria-hidden="true" title="Ritzhärte: Fingernagel 2½ · Kupfermünze 3½ · Messer 5½"><i style="left:${l}%;width:${w}%"></i><b style="left:16.67%"></b><b style="left:27.78%"></b><b style="left:50%"></b></span></span></div>
     <div class="cell d"><span class="lbl">D</span><span class="num">${esc(r.D)}</span></div>
     <div class="cell"><span class="lbl">Farbe</span><span>${punkte(r.fb.f, r.glanzgr === "A")}${esc(r.farbe)}</span></div>
     <div class="cell"><span class="lbl">Strich</span><span>${strichProbe(r.fb.sf)}${esc(r.strich)}</span></div>
@@ -790,12 +838,87 @@ const HORDER = { A1: ["≤ 4", "≥ 4"], A2: ["≤ 4", "≥ 4"], B1: ["< 3", "3�
 const SW = Object.fromEntries(STRICH.map(s => [s.k, s.sw]));
 SW.B2 = "linear-gradient(90deg,#d9b13b,#a8322a,#6b4423,#222)";
 const MOHS = ["Talk", "Gips", "Calcit", "Fluorit", "Apatit", "Orthoklas", "Quarz", "Topas", "Korund", "Diamant"];
-const ks = { ans: {}, zeig: null };   // zeig: Kandidatenliste auf dem Handy offen (null = automatisch)
-const ks_ = ks;   // ans[k] = Wert oder "?" für „nicht sicher“; Feinbestimmung siehe FB
+// ans[k] = Wert oder "?" für „nicht sicher“; zeig: Kandidatenliste auf dem Handy offen (null = automatisch); Feinbestimmung siehe FB
+const ks = { ans: {}, zeig: null };
 
 const tabTitle = Object.fromEntries(DATA.tables.map(t => [t.tab, t]));
 const matches = (leaf, ans) => Object.entries(ans).every(([k, v]) => v === "?" || leaf[k] === undefined || leaf[k] === v);
 const leafRows = leaves => { const tabs = new Set(leaves.flatMap(l => l.tabs)); return rows.filter(r => tabs.has(r.tab)); };
+
+/* ---------- Schlüsselkarte: der ganze Schlüssel als Baum, der eigene Weg hervorgehoben ---------- */
+const KK = (() => {
+  const U = 12, KOPF = 16;     // Höhe je Tabelle, Kopfzeile
+  const SP = [                  // Spalten: Schlüssel, x, Breite, Beschriftung
+    { k: "g", x: 0, w: 20, t: "Glanz" }, { k: "s", x: 22, w: 92, t: "Strich" }, { k: "h", x: 116, w: 46, t: "Härte" },
+    { k: "sp", x: 164, w: 62, t: "Spaltb." }, { k: "tab", x: 228, w: 160, t: "Tabelle" }];
+  const W = 388, H = KOPF + LEAVES.length * U;
+  const KURZ = {
+    g: { A: "metallisch", B: "nichtmetallisch" },
+    s: { A1: "weiß – schwarz", A2: "gelb, rot, braun", B1: "farblos, weiß", B2: "gelb, rot, braun", B3: "grün, blau" },
+    sp: { deutlich: "deutlich", keine: "keine" },
+  };
+  const FORM = { tafelig: "tafelig", stengelig: "stengelig" };
+  const ebenen = ["g", "s", "h", "sp"];
+  // Knoten: zusammenhängende Blätter mit gleichem Weg bis zur Ebene
+  function knoten() {
+    const out = [];
+    ebenen.forEach((k, e) => {
+      let start = 0;
+      for (let i = 1; i <= LEAVES.length; i++) {
+        const gleich = i < LEAVES.length && ebenen.slice(0, e + 1).every(q => LEAVES[i][q] === LEAVES[start][q]);
+        if (!gleich) {
+          if (LEAVES[start][k] !== undefined) out.push({ k, e, v: LEAVES[start][k], von: start, bis: i, blatt: LEAVES.slice(start, i) });
+          start = i;
+        }
+      }
+    });
+    return out;
+  }
+  const KN = knoten();
+  // Reicht der Knoten bis zur Tabellenspalte, weil die Folgeebenen fehlen (z. B. A 2.1 ohne Spaltbarkeit)?
+  const breite = n => {
+    const folg = ebenen.slice(n.e + 1).filter(q => n.blatt.some(l => l[q] !== undefined));
+    const sp = SP[n.e], ende = folg.length ? sp.x + sp.w : SP[4].x - 2;
+    return ende - sp.x;
+  };
+  function svg(leaves, curK) {
+    const moegl = new Set(leaves);
+    const pfad = l => { const p = {}; ebenen.concat("f").forEach(q => { if (l[q] !== undefined) p[q] = l[q]; }); return p; };
+    let o = `<svg viewBox="0 0 ${W} ${H}" class="kk-svg" role="img" aria-label="Bestimmungsschlüssel mit dem bisherigen Weg">`;
+    SP.forEach(c => { o += `<text x="${c.x + (c.k === "g" ? 0 : 2)}" y="10" class="kk-kopf${c.k === curK ? " jetzt" : ""}">${c.k === "g" ? "" : c.t}${c.k === curK ? " ?" : ""}</text>`; });
+    for (const n of KN) {
+      const y = KOPF + n.von * U, h = (n.bis - n.von) * U, x = SP[n.e].x, w = breite(n);
+      const da = n.blatt.some(l => moegl.has(l));
+      const gewaehlt = ks.ans[n.k] === n.v;
+      const cls = gewaehlt && da ? "weg" : da ? "offen" : "aus";
+      const ziel = {}; ebenen.slice(0, n.e + 1).forEach(q => ziel[q] = n.blatt[0][q]);
+      o += `<g class="kk-k ${cls}" data-kk="${esc(JSON.stringify(ziel))}"><title>${esc(SP[n.e].t)}: ${esc(OPT[n.k][n.v][0])}</title>`;
+      o += `<rect x="${x}" y="${y + 0.5}" width="${w}" height="${h - 1}" rx="2.5"/>`;
+      if (n.k === "g") o += `<text transform="translate(${x + 13.5} ${y + h / 2}) rotate(-90)" text-anchor="middle">${KURZ.g[n.v]}</text>`;
+      else if (n.k === "s") o += `<rect class="kk-sw" x="${x + 4}" y="${y + h / 2 - 4.5}" width="9" height="9" rx="1.5" fill="${SW[n.v].startsWith("linear") ? "#a8322a" : SW[n.v]}"/><text x="${x + 17}" y="${y + h / 2 + 3.3}">${KURZ.s[n.v]}</text>`;
+      else o += `<text x="${x + 4}" y="${y + h / 2 + 3.3}">${esc(n.k === "h" ? n.v : KURZ.sp[n.v])}</text>`;
+      o += `</g>`;
+    }
+    LEAVES.forEach((l, i) => {
+      const y = KOPF + i * U, da = moegl.has(l), ziel = moegl.size === 1 && da;
+      const nr = leafRows([l]).length;
+      o += `<g class="kk-k kk-blatt ${ziel ? "weg" : da ? "offen" : "aus"}" data-kk="${esc(JSON.stringify(pfad(l)))}"><title>Tabelle ${esc(l.tabs.join(", "))}: ${nr} Einträge</title>
+        <rect x="${SP[4].x}" y="${y + 0.5}" width="${SP[4].w}" height="${U - 1}" rx="2.5"/>
+        <text x="${SP[4].x + 4}" y="${y + 8.8}" class="kk-tab">${esc(l.tabs[0].replace(" (Forts.)", ""))}${l.f ? ` · ${FORM[l.f]}` : ""}</text>
+        <text x="${SP[4].x + SP[4].w - 4}" y="${y + 8.8}" text-anchor="end" class="kk-n">${nr}</text></g>`;
+    });
+    return o + `</svg>`;
+  }
+  return { svg };
+})();
+
+/* Wie viele Fragen hat der Schlüssel auf den noch offenen Wegen? */
+function fragenZahl(leaves) {
+  const fertig = STEPS.filter(s => s.k in ks.ans).length;
+  const rest = leaves.map(l => STEPS.filter(s => !(s.k in ks.ans) && l[s.k] !== undefined).length);
+  const a = fertig + Math.min(...rest), b = fertig + Math.max(...rest);
+  return a === b ? `${a}` : `${a}–${b}`;
+}
 
 function currentStep(leaves) {
   for (const s of STEPS) {
@@ -832,8 +955,14 @@ function renderKey() {
     const lab = v === "?" ? "nicht sicher" : OPT[s.k][v][0];
     return `<button type="button" class="crumb" data-undo="${s.k}" title="Antwort ändern"><small>${s.short}</small>${esc(lab)}<span class="x" aria-hidden="true">×</span></button>`;
   });
-  if (fein) crumbs.push(...FB.crumbs(basis));
-  $("kpath").innerHTML = crumbs.length ? crumbs.join('<span class="sep" aria-hidden="true">›</span>') : `<span class="hint">Beantworte die Fragen der Reihe nach. Jede Antwort grenzt die Kandidaten ein.</span>`;
+  const sep = '<span class="sep" aria-hidden="true">›</span>';
+  const fbc = fein ? FB.crumbs(basis) : [];
+  $("kpath").innerHTML = crumbs.length
+    ? `<div class="pz"><span class="pz-l">Schlüssel</span>${crumbs.join(sep)}</div>${fbc.length ? `<div class="pz fein"><span class="pz-l">Feinbestimmung</span>${fbc.join(sep)}</div>` : ""}`
+    : `<span class="hint">Beantworte die Fragen der Reihe nach. Jede Antwort grenzt die Kandidaten ein.</span>`;
+  // Schlüsselkarte und Fortschritt
+  $("kkbild").innerHTML = KK.svg(leaves, cur ? cur.s.k : null);
+  $("kkstand").textContent = cur ? `Frage ${STEPS.filter(s => s.k in ks.ans).length + 1} von ${fragenZahl(leaves)}` : leaves.length === 1 ? `Tabelle ${leaves[0].tabs[0].replace(" (Forts.)", "")}` : `${leaves.length} Tabellen`;
 
   // Frage oder Abschluss
   if (cur) {
@@ -845,7 +974,7 @@ function renderKey() {
       return `<button type="button" class="opt${sw ? "" : " nosw"}" data-k="${cur.s.k}" data-v="${esc(v)}">
         ${sw ? `<span class="sw" style="background:${sw}"></span>` : ""}<span class="ot">${esc(t)}</span><span class="oc">${cnt}</span>${d ? `<span class="od">${esc(d)}</span>` : ""}</button>`;
     }).join("");
-    $("kq").innerHTML = `<div class="qnum">Frage ${n}</div><h2>${cur.s.t}</h2><p class="qhelp">${cur.s.help}</p>
+    $("kq").innerHTML = `<div class="qnum">Frage ${n} von ${fragenZahl(leaves)}</div><h2>${cur.s.t}</h2><p class="qhelp">${cur.s.help}</p>
       ${cur.s.mohs ? `<div class="mohsref" aria-label="Mohssche Härteskala">${MOHS.map((m, i) => `<span><b>${i + 1}</b>${m}</span>`).join("")}</div>` : ""}
       <div class="opts">${opts}
         <button type="button" class="opt nosw unsure" data-k="${cur.s.k}" data-v="?"><span class="ot">nicht sicher</span><span class="oc">${leafRows(leaves).length}</span><span class="od">beide Wege offen lassen</span></button>
@@ -912,6 +1041,11 @@ $("kq").addEventListener("click", e => {
   const a = e.target.closest("[data-alt]"); if (a) { const { k, v } = JSON.parse(a.dataset.alt); const idx = STEPS.findIndex(s => s.k === k); STEPS.slice(idx + 1).forEach(s => delete ks.ans[s.k]); ks.ans[k] = v; FB.reset(); renderKey(); return; }
   if (e.target.closest("[data-restart]")) { ks.ans = {}; ks.zeig = null; FB.reset(); renderKey(); }
 });
+$("kkbild").addEventListener("click", e => {
+  const k = e.target.closest("[data-kk]"); if (!k) return;
+  ks.ans = JSON.parse(k.dataset.kk); ks.zeig = null; FB.reset(); renderKey();
+});
+if (window.matchMedia("(max-width: 900px)").matches) $("kkarte").open = false;
 $("kpille").addEventListener("click", () => {
   if ($("kpille").dataset.zeig === "true") { $("kq").scrollIntoView({ block: "start", behavior: "smooth" }); return; }
   ks.zeig = true; renderKey();
@@ -1890,7 +2024,7 @@ const FB = (() => {
       ["Ausbildung", r => r.ausb], ["Spaltbarkeit", r => r.spalt],
       ["Salzsäure", r => r.fb.hcl == null ? "keine Angabe" : HCLTEXT[r.fb.hcl] + (r.fb.q === "T" ? " (laut Tabelle)" : "")],
       ["Bemerkungen", r => r.bem], ["Vorkommen", r => r.vork], ["Formel", r => r.formel], ["Kristallsystem", r => r.system]];
-    const zelle = (t, w) => `<tr class="${trennt(t, C) ? "diff" : ""}"><th scope="row">${t}</th>${w.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`;
+    const zelle = (t, w) => `<tr class="${trennt(t, C) ? "diff" : ""}"><th scope="row">${t}</th>${w.map(x => `<td>${t === "Formel" ? formelHTML(x) : esc(x)}</td>`).join("")}</tr>`;
     return `<h2>${C.length === 1 ? `Ergebnis: ${esc(C[0].name)}` : `Vergleich der letzten ${C.length} Kandidaten`}</h2>
       ${C.length > 1 ? `<p class="hint"><i class="mk"></i>Merkmale, an denen sich die Kandidaten am Handstück unterscheiden lassen. Die Bemerkungen der Tabelle nennen oft direkt das Unterscheidungsmerkmal.</p>` : ""}
       <div class="vgl-scroll"><table class="vgl"><thead><tr><th></th>${C.map(r => `<th scope="col">${KM.thumb(r)}<div class="nm">${esc(r.name)}</div><div class="tab">${esc(r.tab)}, S. ${r.seite}</div></th>`).join("")}</tr></thead>
