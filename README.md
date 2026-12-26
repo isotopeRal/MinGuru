@@ -17,7 +17,7 @@ Interaktive Mineralbestimmung nach äußeren Kennzeichen – im Browser, ohne In
 - **Schlüsselkarte:** der ganze Bestimmungsschlüssel als Baum neben der Frage; der eigene Weg ist hervorgehoben, ein Klick auf ein Feld springt dorthin.
 - **Übersichtliche Liste:** Farbpunkte für Farbe und Strich, Zwischenüberschriften je Tabelle wie im Heft, Härtebalken mit Ritzmarken (Fingernagel, Kupfermünze, Messer); aufgeklappt stehen die Tabellendaten neben dem drehbaren Modell.
 - **Nachschlagen:** Mohs-Skala mit Fotos echter Stufen, Strichfarben, Glanzarten, Silikatklassen, Edelsteinvarietäten, Lichteffekte und Abkürzungen.
-- Funktioniert am Rechner und auf dem Handy (dort mit eingeklappter Kandidatenliste), im hellen und dunklen Modus.
+- Funktioniert am Rechner und auf dem Handy (dort mit eingeklappter Kandidatenliste), in heller und dunkler Ansicht (Tagschicht und Nachtschicht).
 
 ## Grundlage
 
@@ -38,6 +38,10 @@ Die Tabellen wurden von Hand aus dem gescannten Original übertragen. Stellen mi
 | `quellen/merkmale.py` | Merkmalsgruppen für die Feinbestimmung (Farbe, Glanz, Form, Salzsäure), aus den Tabellenangaben abgeleitet und von Hand korrigiert (`KORREKTUR`); die Salzsäurereaktion steht nur bei Calcit, Dolomit und Aragonit in den Tabellen, sonst ist sie nach Lehrbuchwissen ergänzt, Cerussit bleibt ohne Angabe |
 | `quellen/bilder/mohs/` | Fotos der zehn Mohs-Minerale (Rob Lavinsky, iRocks.com, CC BY-SA 3.0, Wikimedia Commons; Dateinamen in `quellen.json`), werden beim Bauen eingebettet |
 | `quellen/parse.py`, `quellen/build.py` | Skripte zum Neubau |
+
+## Design
+
+MinGuru sieht aus wie die [Website](https://isotoperal.github.io/website/) und lädt von dort Farben, Schriften, Muster, Logos und den Umschalter Tagschicht/Nachtschicht (`website/design/`). Was nur MinGuru betrifft, steht im letzten `<style>`-Block von `quellen/template.html`. Ohne Internet läuft die gespeicherte Datei weiter, dann mit Systemschriften und ohne Umschalter (der erste `<style>`-Block enthält dafür die wichtigsten Farben).
 
 ## App neu bauen
 
